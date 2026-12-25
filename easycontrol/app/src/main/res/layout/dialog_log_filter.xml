@@ -1,0 +1,43 @@
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+  android:scrollbars="none"
+  android:layout_width="match_parent"
+  android:layout_height="wrap_content">
+  <LinearLayout
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="16dp">
+    <EditText style="@style/Field"
+      android:importantForAutofill="no"
+      android:id="@+id/query"
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:inputType="textNoSuggestions"
+      android:maxLength="128"
+      android:hint="@string/log_query"/>
+    <EditText style="@style/Field"
+      android:importantForAutofill="no"
+      android:id="@+id/tag_name"
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:layout_marginTop="8dp"
+      android:maxLength="128"
+      android:inputType="textNoSuggestions"
+      android:hint="@string/log_filters_tag"/>
+    <EditText style="@style/Field"
+      android:importantForAutofill="no"
+      android:id="@+id/pid"
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:layout_marginTop="8dp"
+      android:maxLength="10"
+      android:inputType="number"
+      android:hint="@string/log_pid"/>
+    <Spinner
+      android:id="@+id/severity"
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:layout_marginTop="8dp"
+      android:minHeight="48dp"/>
+  </LinearLayout>
+</ScrollView>

@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+  xmlns:tools="http://schemas.android.com/tools"
+  android:layout_width="match_parent"
+  android:layout_height="match_parent"
+  android:background="@color/blackBacnground"
+  android:keepScreenOn="true"
+  tools:context=".client.view.FullActivity">
+
+  <!-- Hardware key sink. Never offer an IME, autofill or a phantom text field. -->
+  <View
+    android:id="@+id/edit_text"
+    android:layout_width="1dp"
+    android:layout_height="1dp"
+    android:importantForAccessibility="no"
+    android:focusable="true"
+    android:focusableInTouchMode="true"/>
+
+  <LinearLayout
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:baselineAligned="false"
+    android:orientation="horizontal">
+
+    <LinearLayout
+      android:id="@+id/nav_bar"
+      android:layout_width="48dp"
+      android:layout_height="match_parent"
+      android:layout_gravity="end"
+      android:background="@color/backgroundElevated"
+      android:gravity="center"
+      android:orientation="vertical"
+      android:paddingTop="60dp"
+      android:paddingBottom="20dp">
+
+      <ImageView
+        android:id="@+id/button_switch"
+        android:contentDescription="@string/remote_recent"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:focusable="false"
+        android:padding="4dp"
+        android:src="@drawable/square"
+        android:tint="@color/onBackground" />
+
+      <ImageView
+        android:id="@+id/button_home"
+        android:contentDescription="@string/remote_home"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:focusable="false"
+        android:padding="4dp"
+        android:src="@drawable/o"
+        android:tint="@color/onBackground" />
+
+      <ImageView
+        android:id="@+id/button_back"
+        android:contentDescription="@string/remote_back"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:focusable="false"
+        android:padding="4dp"
+        android:src="@drawable/caret_left"
+        android:tint="@color/onBackground" />
+
+      <ImageView
+        android:id="@+id/button_auto_rotate"
+        android:contentDescription="@string/mirror_auto"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:focusable="false"
+        android:padding="4dp"
+        android:src="@drawable/un_auto"
+        android:tint="@color/onCardBackground" />
+
+    </LinearLayout>
+
+    <LinearLayout
+      android:id="@+id/texture_view_layout"
+      android:layout_width="0dp"
+      android:layout_height="match_parent"
+      android:layout_weight="1"
+      android:gravity="center"
+      android:orientation="horizontal" />
+  </LinearLayout>
+
+  <ImageView
+    android:id="@+id/button_more"
+    android:contentDescription="@string/mirror_controls"
+    android:layout_width="48dp"
+    android:layout_height="48dp"
+    android:layout_gravity="top|start"
+    android:focusable="false"
+    android:padding="9dp"
+    android:src="@drawable/ic_console"
+    android:background="@drawable/float_button"
+    android:tint="@color/acid" />
+
+  <TextView
+    android:id="@+id/record_badge"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:layout_gravity="top|end"
+    android:layout_margin="8dp"
+    android:padding="7dp"
+    android:background="@drawable/danger_action"
+    android:textColor="@color/alert"
+    android:textSize="12sp"
+    android:visibility="gone"/>
+  <FrameLayout
+    android:id="@+id/bar_view"
+    android:clickable="true"
+    android:focusable="true"
+    android:contentDescription="@string/mirror_close_menu"
+    android:layout_width="264dp"
+    android:layout_height="wrap_content"
+    android:layout_gravity="top|start"
+    android:layout_marginStart="56dp" android:layout_marginTop="8dp"
+    android:visibility="gone"
+    android:background="@drawable/surface"
+    android:elevation="8dp">
+    <include layout="@layout/view_mirror_controls" />
+  </FrameLayout>
+</FrameLayout>

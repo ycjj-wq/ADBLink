@@ -1,0 +1,49 @@
+plugins {
+  id 'com.android.application' version '8.7.3'
+}
+
+android {
+  namespace 'com.genymobile.scrcpy'
+  compileSdk 36
+
+  defaultConfig {
+    minSdkVersion 21
+    targetSdkVersion 36
+    applicationId 'com.genymobile.scrcpy'
+    versionCode 50200
+    versionName '5.2'
+  }
+
+  buildTypes {
+    release {
+      minifyEnabled false
+    }
+  }
+
+  compileOptions {
+    sourceCompatibility JavaVersion.VERSION_1_8
+    targetCompatibility JavaVersion.VERSION_1_8
+  }
+
+  task copyRelease(type: Copy) {
+    dependsOn 'assembleRelease'
+    from file('build/outputs/apk/release/server-release-unsigned.apk')
+    into file('../app/src/main/res/raw/')
+    rename('server-release-unsigned.apk', 'adblink_server.jar')
+  }
+
+  task copyDebug(type: Copy) {
+    dependsOn 'assembleDebug'
+    from file("build/outputs/apk/debug/server-debug.apk")
+    into file('../app/src/main/res/raw/')
+    rename('server-debug.apk', 'adblink_server.jar')
+  }
+
+  buildFeatures {
+    aidl true
+    buildConfig true
+  }
+}
+
+dependencies {
+}

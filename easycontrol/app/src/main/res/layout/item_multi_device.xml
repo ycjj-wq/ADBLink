@@ -1,0 +1,51 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+  android:layout_width="match_parent"
+  android:layout_height="wrap_content"
+  android:background="@drawable/surface"
+  android:orientation="horizontal"
+  android:baselineAligned="false"
+  android:gravity="center_vertical"
+  android:padding="12dp">
+  <LinearLayout
+    android:layout_width="0dp"
+    android:layout_weight="1"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+    <TextView style="@style/Caption"
+      android:id="@+id/state"
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:drawablePadding="6dp"
+      android:gravity="center_vertical"/>
+    <TextView style="@style/ItemTitle"
+      android:id="@+id/name"
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:layout_marginTop="4dp"/>
+    <TextView style="@style/Caption"
+      android:id="@+id/address"
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:layout_marginTop="2dp"/>
+    <TextView style="@style/Caption"
+      android:id="@+id/rules"
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:layout_marginTop="5dp"
+      android:textColor="@color/primary"
+      android:visibility="gone"/>
+    <TextView style="@style/ToolLabel"
+      android:id="@+id/result"
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:layout_marginTop="6dp"
+      android:visibility="gone"/>
+  </LinearLayout>
+  <CheckBox
+    android:id="@+id/picked"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:focusable="false"
+    android:clickable="false"
+    android:buttonTint="@color/primary"/>
+</LinearLayout>

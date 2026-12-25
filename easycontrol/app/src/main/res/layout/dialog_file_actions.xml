@@ -1,0 +1,35 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+  android:layout_width="match_parent"
+  android:layout_height="wrap_content"
+  android:orientation="vertical"
+  android:padding="14dp"
+  android:background="@drawable/surface">
+  <TextView style="@style/Section"
+    android:id="@+id/file_action_title"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:textIsSelectable="true"
+    android:layout_marginBottom="10dp"/>
+  <View
+    android:layout_width="match_parent"
+    android:layout_height="1dp"
+    android:background="@color/divider"/>
+  <TextView style="@style/RouteRow"
+    android:id="@+id/button_file_download"
+    android:text="@string/file_manager_download"
+    android:drawableStart="@drawable/ic_download"
+    android:drawableEnd="@null"
+    android:minHeight="52dp"/>
+  <TextView style="@style/RouteRow"
+    android:id="@+id/button_file_rename"
+    android:text="@string/file_manager_rename"
+    android:drawableStart="@drawable/ic_manual"
+    android:drawableEnd="@null"
+    android:minHeight="52dp"/>
+  <TextView style="@style/DangerAction"
+    android:id="@+id/button_file_delete"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:text="@string/file_manager_delete"
+    android:layout_marginTop="10dp"/>
+</LinearLayout>

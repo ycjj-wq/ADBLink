@@ -1,0 +1,27 @@
+<resources>
+  <string name="mirror_pad">Touchpad</string>
+  <string name="mirror_direct">Use direct touch</string>
+  <string name="mirror_pad_help">Move with one finger. Tap to click, hold to drag, scroll with two fingers.</string>
+  <string name="mirror_show_stats">Show performance</string>
+  <string name="mirror_hide_stats">Hide performance</string>
+  <string name="mirror_stats_note">Received FPS, video bitrate, control round trip, resolution and video data</string>
+  <string name="quality_auto">Adaptive</string>
+  <string name="quality_auto_level">Auto · %1$s</string>
+  <string name="quality_auto_note">Adapts to control latency. Fixed while recording.</string>
+  <string name="quality_custom">Custom quality</string>
+  <string name="quality_size">Max edge · %1$d px</string>
+  <string name="quality_rate">Max rate · %1$d fps</string>
+  <string name="quality_bit">Bitrate · %1$d Mbps</string>
+  <string name="quality_use">Apply quality</string>
+  <string name="mirror_snapshot">Save video frame</string>
+  <string name="mirror_snapshot_done">Frame saved to %1$s</string>
+  <string name="mirror_shortcut_edit">Edit shortcuts</string>
+  <string name="mirror_shortcut_help">Select 1–4 actions in order. Tap again to remove.</string>
+  <string name="mirror_shortcut_save">Save shortcuts</string>
+  <string name="mirror_shortcut_limit">Remove a shortcut before adding another</string>
+  <string name="mirror_shortcut_number">%1$d  ·  %2$s</string>
+  <string name="mirror_switch">Switch display</string>
+  <string name="mirror_no_others">No other active displays</string>
+  <string name="mirror_unavailable">Display session ended</string>
+  <string name="mirror_target">%1$s\n%2$s</string>
+</resources>

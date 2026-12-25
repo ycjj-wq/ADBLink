@@ -1,0 +1,40 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+  android:layout_width="match_parent"
+  android:layout_height="match_parent"
+  android:orientation="vertical"
+  android:paddingStart="16dp"
+  android:paddingEnd="16dp">
+  <ListView
+    android:scrollbars="none"
+    android:id="@+id/queue"
+    android:layout_width="match_parent"
+    android:layout_height="0dp"
+    android:layout_weight="1"
+    android:paddingTop="16dp"
+    android:paddingBottom="8dp"
+    android:clipToPadding="false"
+    android:divider="@android:color/transparent"
+    android:dividerHeight="6dp"
+    android:listSelector="@android:color/transparent"/>
+  <LinearLayout
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:paddingTop="10dp"
+    android:paddingBottom="12dp"
+    android:baselineAligned="false">
+    <TextView style="@style/SecondaryAction"
+      android:id="@+id/cancel"
+      android:layout_width="0dp"
+      android:layout_weight="1"
+      android:layout_height="wrap_content"
+      android:text="@android:string/cancel"/>
+    <TextView style="@style/PrimaryAction"
+      android:id="@+id/send"
+      android:layout_width="0dp"
+      android:layout_weight="1.5"
+      android:layout_height="wrap_content"
+      android:layout_marginStart="10dp"
+      android:text="@string/send_confirm"/>
+  </LinearLayout>
+</LinearLayout>

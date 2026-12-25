@@ -1,0 +1,60 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+  android:layout_width="match_parent"
+  android:layout_height="match_parent"
+  android:orientation="vertical">
+  <LinearLayout
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
+    android:baselineAligned="false"
+    android:paddingStart="6dp"
+    android:paddingEnd="10dp"
+    android:minHeight="66dp">
+    <ImageView style="@style/RouteIcon"
+      android:id="@+id/back_button"
+      android:src="@drawable/ic_back"
+      android:contentDescription="@string/back"/>
+    <TextView style="@style/PageTitle"
+      android:layout_width="0dp"
+      android:layout_height="wrap_content"
+      android:text="@string/camera_title"
+      android:layout_weight="1"/>
+    <ImageView style="@style/RouteIcon"
+      android:id="@+id/button_switch"
+      android:src="@drawable/ic_swap"
+      android:contentDescription="@string/camera_switch"/>
+  </LinearLayout>
+  <FrameLayout
+    android:layout_width="match_parent"
+    android:layout_height="0dp"
+    android:layout_weight="1"
+    android:background="@color/blackBacnground">
+    <TextureView
+      android:id="@+id/texture_view"
+      android:layout_width="match_parent"
+      android:layout_height="match_parent"/>
+    <View
+      android:id="@+id/preview_cover"
+      android:layout_width="match_parent"
+      android:layout_height="match_parent"
+      android:background="@color/blackBacnground"/>
+  </FrameLayout>
+  <TextView style="@style/Caption"
+    android:id="@+id/camera_status"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:text="@string/camera_connecting"
+    android:gravity="center"
+    android:padding="10dp"
+    android:accessibilityLiveRegion="polite"/>
+  <TextView style="@style/PrimaryAction"
+    android:id="@+id/button_record"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:text="@string/camera_record"
+    android:layout_marginStart="16dp"
+    android:layout_marginEnd="16dp"
+    android:layout_marginBottom="14dp"
+    android:minHeight="54dp"/>
+</LinearLayout>

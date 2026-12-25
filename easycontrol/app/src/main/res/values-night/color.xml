@@ -1,0 +1,24 @@
+<resources>
+  <color name="background">#101A18</color>
+  <color name="backgroundElevated">#192925</color>
+  <color name="onBackground">#ECF6F1</color>
+  <color name="onBackgroundSecond">#ADC2B6</color>
+  <color name="cardBackground">#192925</color>
+  <color name="primary">#C4F778</color>
+  <color name="onPrimary">#153225</color>
+  <color name="secondary">#2C463B</color>
+  <color name="alert">#FFA8A1</color>
+  <color name="dangerSoft">#482622</color>
+  <color name="divider">#31453D</color>
+  <color name="inputBackground">#12201B</color>
+  <color name="ripple">#29CAFF87</color>
+  <color name="blackBacnground">#0C1411</color>
+  <color name="teal">#B4F786</color>
+  <color name="mint">#183B32</color>
+  <color name="orange">#FFC879</color>
+  <color name="peach">#422F18</color>
+  <color name="fileBlue">#AECFFF</color>
+  <color name="fileBlueSoft">#243952</color>
+  <color name="filePurple">#DCBCFB</color>
+  <color name="filePurpleSoft">#40304F</color>
+</resources>

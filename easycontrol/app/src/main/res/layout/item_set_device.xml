@@ -1,0 +1,37 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+  android:layout_width="match_parent"
+  android:layout_height="wrap_content"
+  android:orientation="vertical"
+  android:background="@drawable/surface"
+  android:padding="16dp">
+  <TextView style="@style/Section"
+    android:id="@+id/menu_device"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="14dp"
+    android:ellipsize="middle"
+    android:singleLine="true"/>
+  <View
+    android:layout_width="match_parent"
+    android:layout_height="1dp"
+    android:background="@color/divider"/>
+  <TextView style="@style/RouteRow"
+    android:id="@+id/smart_reconnect"
+    android:visibility="gone"
+    android:drawableStart="@drawable/refresh"
+    android:text="@string/smart_enable"/>
+  <TextView style="@style/RouteRow"
+    android:id="@+id/button_change"
+    android:text="@string/set_device_button_change"
+    android:drawableStart="@drawable/ic_gear"/>
+  <TextView style="@style/RouteRow"
+    android:id="@+id/button_shortcut"
+    android:text="@string/shortcut_pin"
+    android:drawableStart="@drawable/ic_console"/>
+  <TextView style="@style/DangerAction"
+    android:id="@+id/button_delete"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:text="@string/set_device_button_delete"
+    android:layout_marginTop="12dp"/>
+</LinearLayout>

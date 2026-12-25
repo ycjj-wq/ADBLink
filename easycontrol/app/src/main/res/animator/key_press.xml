@@ -1,0 +1,14 @@
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+  <item android:state_pressed="true">
+    <set>
+      <objectAnimator android:propertyName="scaleX" android:valueTo="0.94" android:valueType="floatType" android:duration="65" />
+      <objectAnimator android:propertyName="scaleY" android:valueTo="0.94" android:valueType="floatType" android:duration="65" />
+    </set>
+  </item>
+  <item>
+    <set>
+      <objectAnimator android:propertyName="scaleX" android:valueTo="1" android:valueType="floatType" android:duration="125" />
+      <objectAnimator android:propertyName="scaleY" android:valueTo="1" android:valueType="floatType" android:duration="125" />
+    </set>
+  </item>
+</selector>

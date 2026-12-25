@@ -1,0 +1,66 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+  android:layout_width="match_parent"
+  android:layout_height="match_parent"
+  android:orientation="vertical">
+  <LinearLayout
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
+    android:baselineAligned="false"
+    android:paddingStart="6dp"
+    android:paddingEnd="10dp"
+    android:minHeight="66dp">
+    <ImageView style="@style/RouteIcon"
+      android:id="@+id/back_button"
+      android:src="@drawable/ic_back"
+      android:contentDescription="@string/back"/>
+    <TextView style="@style/PageTitle"
+      android:layout_width="0dp"
+      android:layout_height="wrap_content"
+      android:text="@string/screenshot_title"
+      android:layout_weight="1"/>
+  </LinearLayout>
+  <ImageView
+    android:id="@+id/screenshot_image"
+    android:layout_width="match_parent"
+    android:layout_height="0dp"
+    android:src="@drawable/ic_capture"
+    android:tint="@color/acid"
+    android:contentDescription="@string/screenshot_capture"
+    android:layout_weight="1"
+    android:layout_marginStart="12dp"
+    android:layout_marginEnd="12dp"
+    android:background="@drawable/signal_panel"
+    android:scaleType="center"/>
+  <TextView style="@style/Caption"
+    android:id="@+id/screenshot_status"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center"
+    android:padding="10dp"
+    android:accessibilityLiveRegion="polite"/>
+  <LinearLayout
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
+    android:baselineAligned="false"
+    android:padding="12dp">
+    <TextView style="@style/PrimaryAction"
+      android:id="@+id/button_capture"
+      android:layout_width="0dp"
+      android:layout_height="wrap_content"
+      android:text="@string/screenshot_capture"
+      android:layout_weight="1"/>
+    <Space
+      android:layout_width="8dp"
+      android:layout_height="8dp"/>
+    <TextView style="@style/SecondaryAction"
+      android:id="@+id/button_save"
+      android:layout_width="0dp"
+      android:layout_height="wrap_content"
+      android:text="@string/screenshot_save"
+      android:layout_weight="1"/>
+  </LinearLayout>
+</LinearLayout>

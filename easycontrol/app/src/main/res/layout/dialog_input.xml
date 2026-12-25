@@ -1,0 +1,30 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+  android:layout_width="match_parent"
+  android:layout_height="wrap_content"
+  android:orientation="vertical"
+  android:background="@drawable/surface"
+  android:padding="16dp">
+  <TextView style="@style/Section"
+    android:id="@+id/input_title"
+    android:labelFor="@id/input_text"
+    android:text="@string/entry_name"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"/>
+  <Space
+    android:layout_width="12dp"
+    android:layout_height="12dp"/>
+  <EditText style="@style/Field"
+    android:importantForAutofill="no"
+    android:id="@+id/input_text"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:inputType="text"/>
+  <Space
+    android:layout_width="12dp"
+    android:layout_height="12dp"/>
+  <TextView style="@style/PrimaryAction"
+    android:id="@+id/button_input_confirm"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:text="@string/file_manager_confirm"/>
+</LinearLayout>

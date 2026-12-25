@@ -1,0 +1,124 @@
+<resources>
+  <dimen name="artInset">104dp</dimen>
+  <style name="Body">
+    <item name="android:textSize">16sp</item>
+    <item name="android:textColor">@color/onBackground</item>
+    <item name="android:fontFamily">sans-serif</item>
+  </style>
+  <style name="Caption" parent="Body">
+    <item name="android:textSize">13sp</item>
+    <item name="android:textColor">@color/onBackgroundSecond</item>
+  </style>
+  <style name="ItemTitle" parent="Body">
+    <item name="android:textStyle">bold</item>
+  </style>
+  <style name="Section" parent="ItemTitle">
+    <item name="android:textSize">18sp</item>
+  </style>
+  <style name="PageTitle" parent="ItemTitle">
+    <item name="android:letterSpacing">-0.025</item>
+    <item name="android:textSize">20sp</item>
+  </style>
+  <style name="Brand" parent="PageTitle">
+    <item name="android:textSize">22sp</item>
+    <item name="android:letterSpacing">-0.03</item>
+  </style>
+  <style name="ToolLabel" parent="Body">
+    <item name="android:textSize">14sp</item>
+    <item name="android:fontFamily">sans-serif-medium</item>
+  </style>
+  <style name="PrimaryAction" parent="Body">
+    <item name="android:minWidth">64dp</item>
+    <item name="android:minHeight">48dp</item>
+    <item name="android:gravity">center</item>
+    <item name="android:padding">8dp</item>
+    <item name="android:fontFamily">sans-serif-medium</item>
+    <item name="android:background">@drawable/primary_action</item>
+    <item name="android:textColor">@color/onPrimary</item>
+  </style>
+  <style name="SecondaryAction" parent="PrimaryAction">
+    <item name="android:textSize">15sp</item>
+    <item name="android:textColor">@color/primary</item>
+    <item name="android:background">@drawable/secondary_action</item>
+  </style>
+  <style name="DangerAction" parent="SecondaryAction">
+    <item name="android:textColor">@color/alert</item>
+    <item name="android:background">@drawable/danger_action</item>
+  </style>
+  <style name="Field" parent="Body">
+    <item name="android:background">@drawable/background_input</item>
+    <item name="android:padding">12dp</item>
+    <item name="android:minHeight">48dp</item>
+    <item name="android:singleLine">true</item>
+    <item name="android:textColorHint">@color/onBackgroundSecond</item>
+  </style>
+  <style name="DeviceTool" parent="ToolLabel">
+    <item name="android:layout_width">0dp</item>
+    <item name="android:layout_weight">1</item>
+    <item name="android:layout_height">wrap_content</item>
+    <item name="android:minHeight">72dp</item>
+    <item name="android:gravity">center</item>
+    <item name="android:padding">4dp</item>
+    <item name="android:drawablePadding">6dp</item>
+    <item name="android:background">@drawable/background_list_item_ripple</item>
+  </style>
+  <style name="RouteTrack">
+    <item name="android:background">@drawable/route_track</item>
+    <item name="android:padding">3dp</item>
+  </style>
+  <style name="RouteTab" parent="ToolLabel">
+    <item name="android:layout_width">0dp</item>
+    <item name="android:layout_weight">1</item>
+    <item name="android:layout_height">match_parent</item>
+    <item name="android:minHeight">48dp</item>
+    <item name="android:focusable">true</item>
+    <item name="android:padding">4dp</item>
+    <item name="android:paddingStart">2dp</item>
+    <item name="android:paddingEnd">2dp</item>
+    <item name="android:gravity">center</item>
+    <item name="android:textColor">@color/route_text</item>
+    <item name="android:background">@drawable/route_tab</item>
+  </style>
+  <style name="RouteRow" parent="Body">
+    <item name="android:layout_width">match_parent</item>
+    <item name="android:layout_height">wrap_content</item>
+    <item name="android:minHeight">56dp</item>
+    <item name="android:gravity">center_vertical</item>
+    <item name="android:textSize">15sp</item>
+    <item name="android:drawablePadding">14dp</item>
+    <item name="android:padding">12dp</item>
+    <item name="android:drawableEnd">@drawable/ic_right</item>
+    <item name="android:background">@drawable/row_select</item>
+    <item name="android:fontFamily">sans-serif-medium</item>
+  </style>
+  <style name="RouteIcon">
+    <item name="android:layout_width">48dp</item>
+    <item name="android:layout_height">48dp</item>
+    <item name="android:padding">12dp</item>
+    <item name="android:tint">@color/onBackground</item>
+    <item name="android:background">?android:attr/selectableItemBackgroundBorderless</item>
+  </style>
+  <style name="MirrorControl" parent="RouteRow">
+    <item name="android:minHeight">48dp</item>
+    <item name="android:textSize">14sp</item>
+    <item name="android:drawablePadding">10dp</item>
+    <item name="android:drawableEnd">@null</item>
+    <item name="android:padding">10dp</item>
+  </style>
+  <style name="InstrumentKey" parent="ToolLabel">
+    <item name="android:stateListAnimator">@animator/key_press</item>
+    <item name="android:layout_width">0dp</item>
+    <item name="android:layout_weight">1</item>
+    <item name="android:layout_height">wrap_content</item>
+    <item name="android:minHeight">58dp</item>
+    <item name="android:gravity">center</item>
+    <item name="android:layout_margin">3dp</item>
+    <item name="android:padding">6dp</item>
+    <item name="android:background">@drawable/key_surface</item>
+    <item name="android:textColor">@color/onBackground</item>
+  </style>
+  <style name="RouteWindow">
+    <item name="android:windowEnterAnimation">@anim/route_enter</item>
+    <item name="android:windowExitAnimation">@anim/route_leave</item>
+  </style>
+</resources>

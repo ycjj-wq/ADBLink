@@ -1,0 +1,22 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+  android:layout_width="match_parent"
+  android:layout_height="wrap_content"
+  android:gravity="center_vertical"
+  android:minHeight="30dp"
+  android:paddingTop="3dp"
+  android:paddingBottom="3dp">
+  <TextView style="@style/Caption"
+    android:id="@+id/metric_label"
+    android:layout_width="0dp"
+    android:layout_height="wrap_content"
+    android:layout_weight="1"
+    android:textColor="@color/panelMuted"/>
+  <TextView style="@style/ToolLabel"
+    android:id="@+id/metric_value"
+    android:layout_width="0dp"
+    android:layout_height="wrap_content"
+    android:layout_weight="1.7"
+    android:layout_marginStart="6dp"
+    android:gravity="end"
+    android:textColor="@color/ice"/>
+</LinearLayout>

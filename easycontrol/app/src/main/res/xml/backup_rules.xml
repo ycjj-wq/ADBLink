@@ -1,0 +1,8 @@
+<full-backup-content>
+  <exclude domain="sharedpref" path="shell_favorites.xml"/>
+  <exclude domain="sharedpref" path="device_shortcuts.xml"/>
+  <exclude domain="file" path="public.key"/>
+  <exclude domain="file" path="private.key"/>
+  <exclude domain="file" path="diagnostic_log.txt"/>
+  <exclude domain="file" path="crash_log.txt"/>
+</full-backup-content>

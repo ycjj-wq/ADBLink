@@ -1,0 +1,27 @@
+<resources>
+  <string name="mirror_pad">虚拟触控板</string>
+  <string name="mirror_direct">切回直接触摸</string>
+  <string name="mirror_pad_help">单指移动光标，轻点点击，长按拖动，双指滚动。</string>
+  <string name="mirror_show_stats">显示性能</string>
+  <string name="mirror_hide_stats">隐藏性能</string>
+  <string name="mirror_stats_note">接收帧率、视频码率、控制往返时间、分辨率和累计视频流量</string>
+  <string name="quality_auto">自动调节</string>
+  <string name="quality_auto_level">自动 · %1$s</string>
+  <string name="quality_auto_note">根据控制延迟逐档调节，录屏时保持当前画质。</string>
+  <string name="quality_custom">自定义画质</string>
+  <string name="quality_size">长边上限 · %1$d px</string>
+  <string name="quality_rate">帧率上限 · %1$d fps</string>
+  <string name="quality_bit">视频码率 · %1$d Mbps</string>
+  <string name="quality_use">应用画质</string>
+  <string name="mirror_snapshot">保存当前画面</string>
+  <string name="mirror_snapshot_done">截图已保存至 %1$s</string>
+  <string name="mirror_shortcut_edit">自定义快捷键</string>
+  <string name="mirror_shortcut_help">按使用顺序选择 1 至 4 项，再点一次可移除。</string>
+  <string name="mirror_shortcut_save">保存快捷键</string>
+  <string name="mirror_shortcut_limit">最多 4 项，请先移除一项</string>
+  <string name="mirror_shortcut_number">%1$d  ·  %2$s</string>
+  <string name="mirror_switch">切换投屏设备</string>
+  <string name="mirror_no_others">没有其他正在投屏的设备</string>
+  <string name="mirror_unavailable">该投屏已结束</string>
+  <string name="mirror_target">%1$s\n%2$s</string>
+</resources>

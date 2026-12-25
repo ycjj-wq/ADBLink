@@ -1,0 +1,471 @@
+<?xml version="1.0" encoding="utf-8"?><!-- 感谢群友 @λ 提供的翻译，原谅我之前只能用机器翻译 -->
+<resources>
+  <string name="app_name">ADBLink</string>
+  <string name="app_name_simple">ADBLink</string>
+  <string name="app_name_dev">ADBLink Beta</string>
+
+  <!-- 主页 -->
+  <string name="main_float_permission">Allow display over other apps to mirror in a floating window.</string>
+  <string name="main_float_permission_button">Go to setting</string>
+  <string name="main_scan_device_local">Local</string>
+  <string name="main_device_type_network">Wireless</string>
+  <string name="main_device_type_link">Wired</string>
+  <string name="main_devices_section">Devices</string>
+  <string name="main_empty_add">Add device</string>
+
+  <!-- Bottom navigation & toolbox -->
+  <string name="tool_app_manager">Apps</string>
+  <string name="tool_file_manager">Files</string>
+  <string name="tool_screenshot">Screenshot</string>
+  <string name="tool_log">System log</string>
+  <string name="tool_shell">Shell</string>
+  <string name="tool_remote">Remote</string>
+  <string name="tool_diagnostics">Diagnostics</string>
+  <string name="tool_download">Download</string>
+  <string name="tool_fastboot">Fastboot</string>
+  <string name="tool_push_file">Send file</string>
+  <string name="tool_camera">Camera</string>
+  <string name="tool_mic">Audio</string>
+  <string name="tool_location">Location</string>
+
+  <!-- Remote location -->
+  <string name="location_title">Remote Location</string>
+  <string name="location_status_ready">Tap “Get Location” to read the precise device position</string>
+  <string name="location_locating">Requesting GPS and network location…</string>
+  <string name="location_cached_searching">Last known position · Updating…</string>
+  <string name="location_refining">Initial fix · Refining accuracy…</string>
+  <string name="location_cached">Last known position only. Check the timestamp.</string>
+  <string name="location_fused">Fused location</string>
+  <string name="location_ok">Location acquired</string>
+  <string name="location_enabled_auto">Location services were off; high-accuracy mode enabled automatically</string>
+  <string name="location_gps_enabled_auto">Switched to high-accuracy mode (GPS + network)</string>
+  <string name="location_provider">Source</string>
+  <string name="location_accuracy">Accuracy</string>
+  <string name="location_time">Time</string>
+  <string name="location_get">Get Location</string>
+  <string name="location_copy">Copy</string>
+  <string name="location_open_map">Open Map</string>
+  <string name="location_provider_gps">GPS</string>
+  <string name="location_provider_network">Network</string>
+  <string name="location_provider_passive">Passive</string>
+  <string name="location_provider_last_known">Last known</string>
+  <string name="location_unknown">Unknown</string>
+  <string name="location_no_fix">Location unavailable, try again later</string>
+
+  <!-- Remote camera -->
+  <string name="camera_title">Remote Camera</string>
+  <string name="camera_connecting">Connecting camera…</string>
+  <string name="camera_front_resolution">Front · %1$d×%2$d</string>
+  <string name="camera_back_resolution">Rear · %1$d×%2$d</string>
+  <string name="camera_switch">Switch camera</string>
+  <string name="camera_record">Record</string>
+  <string name="camera_stop">Stop</string>
+  <string name="camera_recording_timer">Recording %1$s</string>
+  <string name="camera_record_fail">Could not save video. Wait for the preview and check free space.</string>
+  <string name="camera_wait_key">Preparing video…</string>
+  <string name="camera_saved">Saved: </string>
+  <string name="camera_interrupted">Interrupted: the device camera may be in use or permission denied</string>
+  <string name="capture_reconnecting">Interrupted, reconnecting (attempt %1$d)…</string>
+
+  <!-- Remote mic -->
+  <string name="mic_title">Remote Mic</string>
+  <string name="mic_status_ready">Connecting…</string>
+  <string name="mic_connected">Connected</string>
+  <string name="mic_recording">Recording…</string>
+  <string name="mic_recording_timer">Recording %1$s</string>
+  <string name="mic_notice">The remote device shows a mic indicator. Leaving this screen stops and saves the recording.</string>
+  <string name="mic_stop">Stop &amp; save</string>
+  <string name="mic_saved">Saved: </string>
+  <string name="mic_codec_error">Unsupported mic codec, stopped</string>
+  <string name="mic_connect_fail">Mic connection failed. Check the device and try again.</string>
+  <string name="mic_save_fail">Cannot create the recording. Check available storage.</string>
+  <string name="mic_unavailable">Mic unavailable: device mic may be in use or not authorized</string>
+
+  <!-- 设置页面 -->
+  <string name="set_title">Settings</string>
+  <string name="set_other_custom_key">Custom ADB key</string>
+  <string name="set_other_reset_key">Reset ADB key</string>
+  <string name="set_other_ip">IP addresses</string>
+  <string name="set_other_locale">Language · English / 中文</string>
+  <string name="set_about_website">Homepage</string>
+  <string name="set_about_license">Licenses and sources</string>
+  <string name="set_about_version">Version %1$s</string>
+
+  <!-- 查看IP地址页面 -->
+  <string name="ip_ipv4">IPv4(Touch to copy)</string>
+  <string name="ip_ipv6">IPv6(Touch to copy)</string>
+
+  <!-- 查看密钥页面 -->
+  <string name="adb_key_pub">Public key (Base64)</string>
+  <string name="adb_key_pri">Private key (Base64)</string>
+  <string name="adb_key_button">Save</string>
+
+  <!-- 设备添加页面 -->
+  <string name="device_detail_title">Device settings</string>
+  <string name="device_network_section">Wireless</string>
+  <string name="device_uuid">Touch to copy ID</string>
+  <string name="device_name">Name</string>
+  <string name="device_name_hint">Optional, defaults to the address</string>
+  <string name="device_address">Address</string>
+  <string name="device_scan_device_list">Find the following address (click to populate)</string>
+  <string name="device_address_hint">IPv4/v6 addresses or domain</string>
+  <string name="device_start_app">Just One App</string>
+  <string name="device_start_app_hint">If empty, will cast a screen.</string>
+  <string name="device_adb_port">ADB Port</string>
+  <string name="device_server_port">Server Port</string>
+  <string name="device_pair_title">Wireless debugging pairing (Android 11+)</string>
+  <string name="device_pair_detail">Choose Pair device with pairing code in Wireless debugging. The pairing port differs from the ADB connection port.</string>
+  <string name="device_pair_port">Pairing port</string>
+  <string name="device_pair_code">Pairing code</string>
+  <string name="device_pair_button">Pair with code</string>
+  <string name="device_pair_qr_title">Pair with QR code</string>
+  <string name="device_pair_qr_detail">On the other device open "Developer options → Wireless debugging → Pair device with QR code" and scan the QR code below. Both devices must be on the same LAN.</string>
+  <string name="device_pair_qr_waiting">Waiting for the other device to scan…</string>
+  <string name="device_pair_qr_pairing">Device found, pairing…</string>
+  <string name="device_pair_qr_success">Paired! Looking for the ADB connect port…</string>
+  <string name="device_pair_qr_port_filled">Paired, ADB address and port filled in automatically</string>
+  <string name="device_pair_qr_port_manual">Paired, enter the ADB port shown in Wireless debugging manually</string>
+  <string name="device_pair_qr_timeout">Timed out: make sure the device scanned the QR code and both devices are on the same LAN (public Wi-Fi may block mDNS)</string>
+  <string name="device_pair_qr_fail">QR pairing failed: make sure both devices are on the same network and try again</string>
+  <string name="device_pair_qr_service">Service: %1$s</string>
+  <string name="device_pair_qr_password">Password: %1$s</string>
+  <string name="device_scan_wireless_empty">No wireless debugging devices found. Make sure the other device has Wireless debugging enabled and both are on the same LAN</string>
+  <string name="toast_pair_fail">Pairing failed: check the pairing port, pairing code and address.</string>
+
+  <string name="device_on_connect">Set action on connect</string>
+  <string name="device_custom_resolution_on_connect">Change the resolution on connect</string>
+  <string name="device_custom_resolution_on_connect_detail">Set the resolution manually. After setting this item, the "Adaptive resolution on running" function is invalid.</string>
+  <string name="device_wake_on_connect">Auto wakeup</string>
+  <string name="device_wake_on_connect_detail">Wake up remote device when connected</string>
+  <string name="device_light_off_on_connect">Backlight off</string>
+  <string name="device_light_off_on_connect_detail">Turn off remote device\'s backlight when connected</string>
+  <string name="device_show_nav_bar_on_connect">Show navigation bar</string>
+  <string name="device_show_nav_bar_on_connect_detail">Bottom navbar display control</string>
+  <string name="device_change_to_full_on_connect">Fullscreen mode</string>
+  <string name="device_change_to_full_on_connect_detail">When connected,enter fullscreen mode</string>
+
+  <string name="device_on_running">Set action on running</string>
+  <string name="device_keep_wake_on_running">Keep remote device unlocked</string>
+  <string name="device_keep_wake_on_running_detail">Remote device won\'t lock when connected</string>
+  <string name="device_change_resolution_on_running">Adaptive resolution</string>
+  <string name="device_change_resolution_on_running_detail">Override remote device\'s resolution. WARNING: resolution may not reset automatically when disconnected(you can manually reset it in details page)</string>
+  <string name="device_small_to_mini_on_running">Floating window auto minimize</string>
+  <string name="device_small_to_mini_on_running_detail">Touch outside of floating window to minimize it</string>
+  <string name="device_full_to_mini_on_running">Fullscreen auto minimize</string>
+  <string name="device_full_to_mini_on_running_detail">Minimize when leaving full screen automatically. Otherwise, switch to a floating window.</string>
+  <string name="device_mini_timeout_on_running">Auto reset mode when hanged</string>
+  <string name="device_mini_timeout_on_running_detail">When auto hang is triggered, if users are not responding with in 5 secs, reset control mode.</string>
+  <string name="device_listen_clip_on_running">Listen clipboard</string>
+  <string name="device_listen_clip_on_running_detail">Listen and sync clipboard</string>
+
+  <string name="device_on_close">Set action on close</string>
+  <string name="device_lock_on_close">Lock</string>
+  <string name="device_lock_on_close_detail">Lock remote device when disconnected, the "Reset backlight" function becomes invalid when this item is set.</string>
+  <string name="device_light_on_close">Reset backlight</string>
+  <string name="device_light_on_close_detail">Restore remote device\'s backlight when disconnected (ignored when auto lock is enabled)</string>
+  <string name="device_reconnect_on_close">Auto reconnect</string>
+  <string name="device_reconnect_on_close_detail">Auto reconnect to remote device when accidentally disconnected</string>
+
+  <string name="device_option">Video, audio and app mirroring</string>
+  <string name="device_is_audio">Audio</string>
+  <string name="device_is_audio_detail">Works with Android 12+ </string>
+  <string name="device_max_size">Resolution</string>
+  <string name="device_max_size_detail">Set max resolution</string>
+  <string name="device_max_fps">FPS</string>
+  <string name="device_max_fps_detail">Frame per seconds</string>
+  <string name="device_max_video_bit">Bitrate</string>
+  <string name="device_max_video_bit_detail">Set stream bitrate. Suggested = 4, high value may increases latency.</string>
+  <string name="device_use_h265">H265</string>
+  <string name="device_use_h265_detail">Enable H265 when available. Disable it when encountered display issues.</string>
+  <string name="device_connect_on_start">Connect on start</string>
+  <string name="device_connect_on_start_detail">Auto connect when the software starts, and multiple devices can be set.</string>
+
+  <string name="device_button">Save device</string>
+
+  <!-- 设备设置模块 -->
+  <string name="set_device_title">Device actions</string>
+  <string name="set_device_button_change">Settings</string>
+  <string name="set_device_button_start_wireless">Enable ADB 5555</string>
+  <string name="tcp_title">Remote ADB</string>
+  <string name="tcp_hint">Use only on a trusted LAN. Traffic on port 5555 is unencrypted. ADB will briefly disconnect and reconnect.</string>
+  <string name="tcp_active_hint">Connected on port 5555 without encryption. Disconnecting this session leaves the port open.</string>
+  <string name="tcp_disable">Turn off ADB 5555</string>
+  <string name="tcp_copy">Copy address</string>
+  <string name="tcp_confirm_mirror">Enabling port 5555 will interrupt mirroring on %1$s. Continue?</string>
+  <string name="tcp_confirm_stop">Switch %1$s to USB debugging? This will disconnect the current remote session.</string>
+  <string name="tcp_enabling">Enabling and verifying ADB 5555…\nAccept any authorization prompt on the device.</string>
+  <string name="tcp_disabling">Switching to USB debugging…</string>
+  <string name="tcp_stopping">The device accepted the switch to USB debugging. The connection on port 5555 will close.</string>
+  <string name="tcp_stop_unconfirmed">No confirmation received. Check debugging on the device.</string>
+  <string name="tcp_busy">ADB is already changing modes on this device.</string>
+  <string name="tcp_no_address">No LAN address found. Connect both devices to the same Wi-Fi and retry.</string>
+  <string name="tcp_unavailable">Could not read device details. Check ADB authorization and retry.</string>
+  <string name="tcp_unverified">Could not verify %1$s. The port may be open. Check the LAN, authorization and device restrictions before reconnecting.</string>
+  <string name="tcp_wrong_device">The address belongs to a different device. No connection saved. Port 5555 may be open on the original device. Check its address and debugging status.</string>
+  <string name="tcp_connected">Connected to %1$s. Device saved.</string>
+  <string name="tcp_save_failed">Verified %1$s but could not save the device. Copy the address and add it manually.</string>
+  <string name="set_device_button_delete">Delete</string>
+
+  <!-- App manager -->
+  <string name="app_manager_title">Apps</string>
+  <string name="app_manager_search_hint">Search app name or package</string>
+  <string name="app_manager_refresh">Refresh</string>
+  <string name="app_manager_install">Install</string>
+  <string name="app_manager_manage">Manage</string>
+  <string name="app_manager_launch">Launch</string>
+  <string name="app_manager_stop">Force stop</string>
+  <string name="app_manager_disable">Disable</string>
+  <string name="app_manager_enable">Enable</string>
+  <string name="app_manager_export">Export APK</string>
+  <string name="app_manager_uninstall">Uninstall</string>
+  <string name="app_manager_empty">No apps found</string>
+  <string name="app_manager_status_user_enabled">User app · Enabled</string>
+  <string name="app_manager_status_user_disabled">User app · Disabled</string>
+  <string name="app_manager_status_system_enabled">System app · Enabled</string>
+  <string name="app_manager_status_system_disabled">System app · Disabled</string>
+  <string name="app_manager_export_ing">Exporting APK…</string>
+  <string name="toast_app_list_fail">Failed to read app list. Make sure the device is connected</string>
+  <string name="toast_app_action_fail">Operation failed. Check the connection or app state</string>
+  <string name="toast_app_export_fail">Failed to export APK</string>
+
+  <!-- File manager -->
+  <string name="entry_name">Name</string>
+  <string name="folder_progress">Downloading folder… %1$d/%2$d</string>
+  <string name="online_endpoint">%1$s · %2$s</string>
+  <string name="file_manager_title">Files</string>
+  <string name="file_manager_up">Up</string>
+  <string name="file_manager_refresh">Refresh</string>
+  <string name="file_manager_new_folder">New folder</string>
+  <string name="file_manager_upload">Upload</string>
+  <string name="file_manager_manage">Manage</string>
+  <string name="file_name_invalid">Enter a name without slashes. The names . and .. are reserved.</string>
+  <string name="file_manager_empty">Empty directory</string>
+  <string name="file_manager_folder">Folder</string>
+  <string name="file_manager_confirm">OK</string>
+  <string name="file_manager_download">Download</string>
+  <string name="file_manager_download_folder">Download folder</string>
+  <string name="file_manager_rename">Rename</string>
+  <string name="file_manager_delete">Delete</string>
+  <string name="file_manager_new_folder_title">New folder</string>
+  <string name="file_manager_rename_title">Rename</string>
+  <string name="file_manager_delete_message">Delete this file/directory? Directories are deleted recursively</string>
+  <string name="file_manager_download_ing">Downloading…</string>
+  <string name="file_manager_download_folder_ing">Downloading folder…</string>
+  <string name="file_manager_download_folder_empty">Folder is empty</string>
+  <string name="toast_file_manager_fail">File operation failed</string>
+
+  <!-- Screenshot -->
+  <string name="screenshot_title">Screenshot</string>
+  <string name="screenshot_capture">Capture</string>
+  <string name="screenshot_save">Save</string>
+  <string name="screenshot_status_ready">Tap Capture to take a screenshot</string>
+  <string name="screenshot_capturing">Capturing…</string>
+  <string name="screenshot_captured">Captured. Tap Save to export</string>
+  <string name="toast_screenshot_fail">Screenshot failed</string>
+  <string name="toast_screenshot_save_fail">Failed to save screenshot</string>
+
+  <!-- System log -->
+  <string name="log_title">System Log</string>
+  <string name="log_refresh">Refresh</string>
+  <string name="overlay_title">Allow floating windows</string>
+  <string name="overlay_explain">Allow %1$s to display over other apps, then return to switch modes. Cancel to stay in full screen.</string>
+  <string name="overlay_failed">Could not open the floating window. Check overlay permission and system restrictions.</string>
+  <string name="log_empty">No logs available</string>
+  <string name="log_cleared">Display cleared. Refresh to reload device logs.</string>
+  <string name="log_loading">Loading logs…</string>
+  <string name="log_clear">Clear</string>
+  <string name="toast_log_fail">Failed to read log</string>
+
+  <!-- Shell -->
+  <string name="shell_title">Shell</string>
+  <string name="shell_input_hint">Enter a command, e.g. ls /sdcard</string>
+  <string name="shell_send">Send</string>
+  <string name="shell_connecting">Connecting to shell…</string>
+  <string name="shell_connected">Shell connected. Enter a command</string>
+  <string name="shell_closed">Shell closed</string>
+  <string name="shell_failed">Shell connection failed</string>
+
+  <!-- Remote -->
+  <string name="remote_title">Remote</string>
+
+  <!-- Diagnostics -->
+  <string name="diagnostics_title">Diagnostics</string>
+
+  <!-- Online download -->
+  <string name="download_title">Download</string>
+
+  <!-- Fastboot -->
+  <string name="fastboot_title">Fastboot</string>
+
+  <!-- Remote control -->
+  <string name="remote_status_ready">Tap a button to send a key to the device</string>
+  <string name="remote_sent">Sent</string>
+  <string name="remote_power">Power</string>
+  <string name="remote_home">Home</string>
+  <string name="remote_back">Back</string>
+  <string name="remote_menu">Menu</string>
+  <string name="remote_up">Up</string>
+  <string name="remote_down">Down</string>
+  <string name="remote_left">Left</string>
+  <string name="remote_right">Right</string>
+  <string name="remote_center">OK</string>
+  <string name="remote_recent">Recent</string>
+  <string name="remote_volume_up">Vol+</string>
+  <string name="remote_volume_down">Vol-</string>
+  <string name="remote_mute">Mute</string>
+  <string name="remote_play_pause">Play/Pause</string>
+  <string name="remote_sleep">Sleep</string>
+  <string name="remote_wakeup">Wake</string>
+  <string name="toast_remote_fail">Failed to send key</string>
+
+  <!-- Diagnostics -->
+  <string name="diagnostics_copy">Copy</string>
+  <string name="log_export">Export</string>
+  <string name="log_exported">Exported to: </string>
+  <string name="toast_log_export_fail">Export failed</string>
+  <string name="diagnostics_confirm_clear">Clear local diagnostics and crash logs? Exported files will be kept.</string>
+  <string name="diagnostics_empty">No diagnostic logs</string>
+
+  <!-- Online download -->
+  <string name="download_url">Download URL</string>
+  <string name="download_remote_path">Remote path</string>
+  <string name="download_remote_path_hint">Directory must end with /, e.g. /sdcard/Download/</string>
+  <string name="download_help">End a folder path with /. Existing files are skipped.</string>
+  <string name="download_start">Download &amp; push</string>
+  <string name="download_ing">Downloading…</string>
+  <string name="download_pushing">Pushing to device…</string>
+  <string name="toast_download_url_invalid">Enter a valid http/https URL</string>
+  <string name="toast_download_fail">Download or push failed</string>
+
+  <!-- Fastboot -->
+  <string name="fastboot_refresh">Refresh devices</string>
+  <string name="fastboot_command_hint">Enter fastboot command, e.g. getvar:product</string>
+  <string name="fastboot_not_found">No Fastboot device found. Make sure it is in Fastboot mode and connected via OTG</string>
+  <string name="fastboot_permission_denied">USB permission denied</string>
+  <string name="fastboot_connecting">Connecting Fastboot…</string>
+  <string name="fastboot_connected">Fastboot connected</string>
+  <string name="toast_fastboot_fail">Fastboot operation failed</string>
+
+  <!-- Settings -->
+  <string name="set_other_recent_first">Recent first</string>
+  <string name="set_other_recent_first_detail">Sort devices by last connected time</string>
+
+  <!-- 加载中模块 -->
+  <string name="loading_text">Loading…</string>
+
+  <!-- 提示文本 -->
+  <string name="toast_copy">Copied</string>
+  <string name="toast_success">Success</string>
+  <string name="toast_fail">Fail</string>
+  <string name="toast_config">Fill in the mismatch</string>
+  <string name="toast_no_browser">No default browser</string>
+  <string name="toast_timeout">Timeout</string>
+  <string name="push_dir_title">Choose target directory</string>
+  <string name="toast_connect_server">Failed to connect</string>
+  <string name="toast_stream_closed">Disconnected</string>
+  <string name="toast_float_per">Need floating window permission</string>
+
+  <string name="back">Back</string>
+  <string name="main_connect">Connect</string>
+  <string name="main_connect_hint">Mirror a screen, take control or move files</string>
+  <string name="quick_qr">Pair by QR code</string>
+  <string name="quick_qr_hint">Scan with the other Android device</string>
+  <string name="quick_scan">Discover</string>
+  <string name="quick_scan_hint">Find wireless debugging devices on this network</string>
+  <string name="quick_usb">Connect via USB</string>
+  <string name="quick_usb_hint">Cable and authorization instructions</string>
+  <string name="usb_guide">1. Enable USB debugging in Developer options on the remote device.\n\n2. Connect with a USB OTG data cable and allow ADBLink to access USB.\n\n3. Approve debugging on the remote device and tap its name to mirror.</string>
+  <string name="restore_size">Reset resolution</string>
+  <string name="remove_device">Remove %1$s from your list?</string>
+  <string name="reset_key_warning">After resetting, authorize this controller on your devices again.</string>
+  <string name="group_preferences">Preferences</string>
+  <string name="group_about">About ADBLink</string>
+  <string name="group_local">Local tools</string>
+  <string name="times">×</string>
+  <string name="scan_lan">Scan LAN</string>
+  <string name="invalid_port">Enter a port between 1 and 65535</string>
+  <string name="invalid_size">Width and height must each be 500–8192 px</string>
+  <string name="invalid_host">Enter a host. Put the port in its own field.</string>
+  <string name="invalid_code">Enter a six-digit pairing code</string>
+  <string name="no_hosts">No addresses found</string>
+  <string name="overlay_enabled">Floating windows · Allowed</string>
+  <string name="overlay_disabled">Floating windows · Grant access</string>
+  <string name="device_last_used">Last used · %1$s</string>
+  <string name="mirror_already_active">This device is already mirroring.</string>
+  <string name="usb_attached">USB · %1$s</string>
+  <string name="usb_unplug_before_remove">Unplug the USB device before removing its profile</string>
+  <string name="external_control">Allow external control</string>
+  <string name="external_control_detail">Other apps can use a device ID to control mirroring and run shell commands. Enable only if you trust the apps on this phone.</string>
+  <string name="adb_online">ADB connected</string>
+  <string name="adb_offline">Not connected</string>
+  <string name="adb_busy">Connecting…</string>
+  <string name="adb_connect">Connect</string>
+  <string name="adb_failure">Could not connect to %1$s. Check the debugging port and authorization.</string>
+  <string name="adb_confirm">Disconnect ADB from %1$s and end mirroring?</string>
+  <string name="adb_lost">ADB disconnected. Reconnect to continue.</string>
+  <string name="usb_reconnect">Connect USB</string>
+  <string name="usb_pending">USB missing or not authorized</string>
+  <string name="saved_network">Wireless · Port %1$d</string>
+  <string name="adb_disconnect">Disconnect ADB</string>
+  <string name="mirror_action">Mirror screen</string>
+  <string name="tools_title">Console</string>
+  <string name="device_summary">%1$d online · %2$d saved</string>
+  <string name="stop_mirror">Stop mirroring</string>
+  <string name="mirror_controls">Controls</string>
+  <string name="mirror_settings">Options</string>
+  <string name="mirror_auto">Auto-rotate</string>
+  <string name="mirror_small">Float</string>
+  <string name="mirror_full">Full screen</string>
+  <string name="mirror_mini">Minimize</string>
+  <string name="mirror_app">Detach app</string>
+  <string name="mirror_rotate">Rotate</string>
+  <string name="mirror_hide_nav">Hide keys</string>
+  <string name="mirror_show_nav">Show keys</string>
+  <string name="mirror_light">Screen on</string>
+  <string name="mirror_dim">Screen off</string>
+  <string name="mirror_notify">Alerts</string>
+  <string name="mirror_quick">Settings</string>
+  <string name="mirror_collapse">Collapse</string>
+  <string name="mirror_lock">Lock rotation</string>
+  <string name="new_route">＋ Add</string>
+  <string name="search_devices">Search name, address or port</string>
+  <string name="cancel_search">Close search</string>
+  <string name="filter_all">All</string>
+  <string name="filter_online">Online</string>
+  <string name="filter_usb">USB</string>
+  <string name="all_devices">Show all devices</string>
+  <string name="no_online_devices">No devices are online. Connect a saved device to see it here.</string>
+  <string name="no_usb_history">No USB devices yet. Connect a data cable and allow USB access.</string>
+  <string name="confirm_app_uninstall">Uninstall %1$s? Its data on the remote device may be deleted.</string>
+  <string name="confirm_app_disable">Disable %1$s? Some system features may stop working.</string>
+  <string name="no_matches">No matching devices</string>
+  <string name="manual_route">Enter address</string>
+  <string name="manual_hint">IP or hostname, with optional pairing code</string>
+  <string name="choose_route">Choose how to connect</string>
+  <string name="workspace_control">Control</string>
+  <string name="workspace_system">Manage</string>
+  <string name="workspace_link">Link</string>
+  <string name="switch_target">Switch connected device</string>
+  <string name="workspace_display">Screen and input</string>
+  <string name="workspace_capture">Capture</string>
+  <string name="workspace_files">Apps and files</string>
+  <string name="workspace_advanced">System</string>
+  <string name="workspace_session">Session</string>
+  <string name="profile_connection">Profile</string>
+  <string name="profile_options">Mirroring</string>
+  <string name="remote_sound">Sound</string>
+  <string name="remote_window">View</string>
+  <string name="remote_keys">Keys</string>
+  <string name="notice_sources">Components and sources</string>
+  <string name="notice_license">Project license</string>
+  <string name="notice_error">Could not open this notice</string>
+  <string name="app_user">User</string>
+  <string name="app_system">System</string>
+  <string name="app_off">Disabled</string>
+  <string name="coord_lat">Lat</string>
+  <string name="coord_lon">Lon</string>
+  <string name="jump_directory">Go to folder</string>
+  <string name="jump_root">Root</string>
+  <string name="jump_storage">Shared storage</string>
+  <string name="jump_downloads">Downloads</string>
+</resources>

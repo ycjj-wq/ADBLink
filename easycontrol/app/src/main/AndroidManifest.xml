@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+  xmlns:tools="http://schemas.android.com/tools">
+
+  <permission android:name="${applicationId}.permission.INTERNAL" android:protectionLevel="signature" />
+  <uses-permission android:name="${applicationId}.permission.INTERNAL" />
+  <uses-permission android:name="android.permission.INTERNET" /> <!-- 网络 -->
+  <!-- The user chooses arbitrary installed packages, including apps with no launcher or
+       exported intent filters. A static list of queries cannot enumerate these packages. -->
+  <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES"
+    tools:ignore="QueryAllPackagesPermission" />
+  <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+  <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" /> <!-- 悬浮窗 -->
+  <uses-permission android:name="android.permission.SYSTEM_OVERLAY_WINDOW" />
+  <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" /> <!-- WIFI状态 -->
+  <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE" /> <!-- 无线调试mDNS发现 -->
+  <uses-permission android:name="android.permission.USB_PERMISSION" /> <!-- USB -->
+  <uses-feature android:name="android.hardware.usb.host" />
+
+  <uses-permission
+    android:name="android.permission.READ_EXTERNAL_STORAGE"
+    android:maxSdkVersion="28" />
+  <uses-permission
+    android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+    android:maxSdkVersion="28" />
+
+  <application
+    android:name=".entity.AppData"
+    android:fullBackupContent="@xml/backup_rules"
+    android:dataExtractionRules="@xml/data_extraction_rules"
+    android:icon="${app_icon}"
+    android:installLocation="internalOnly"
+    android:label="${app_name}"
+    android:roundIcon="${app_icon_round}"
+    android:supportsRtl="true"
+    android:theme="@style/AppTheme"
+    android:usesCleartextTraffic="true">
+
+    <activity
+      android:name=".MainActivity"
+      android:exported="true">
+      <intent-filter>
+        <action android:name="android.intent.action.MAIN" />
+
+        <category android:name="android.intent.category.LAUNCHER" />
+      </intent-filter>
+
+      <meta-data
+        android:name="android.hardware.usb.action.USB_DEVICE_ATTACHED"
+        android:resource="@xml/device_filter" />
+    </activity>
+    <activity
+      android:name=".MultiDeviceActivity"
+      android:configChanges="orientation|screenSize|smallestScreenSize|keyboardHidden"
+      android:exported="false"/>
+    <activity
+      android:name=".GridActivity"
+      android:configChanges="orientation|screenSize|smallestScreenSize|keyboardHidden"
+      android:exported="false"/>
+    <activity
+      android:name=".DeviceDetailActivity"
+      android:exported="false" />
+    <activity
+      android:name=".SendFilesActivity"
+      android:configChanges="orientation|screenSize|smallestScreenSize|keyboardHidden"
+      android:exported="true">
+      <intent-filter>
+        <action android:name="android.intent.action.SEND"/>
+        <action android:name="android.intent.action.SEND_MULTIPLE"/>
+        <category android:name="android.intent.category.DEFAULT"/>
+        <data android:mimeType="*/*"/>
+      </intent-filter>
+    </activity>
+    <activity
+      android:name=".TelemetryActivity"
+      android:configChanges="orientation|screenSize|smallestScreenSize|keyboardHidden"
+      android:exported="false"/>
+    <activity
+      android:name=".PerformanceActivity"
+      android:configChanges="orientation|screenSize|smallestScreenSize|keyboardHidden"
+      android:exported="false"/>
+    <activity
+      android:name=".AppManagerActivity"
+      android:exported="false" />
+    <activity
+      android:name=".FileManagerActivity"
+      android:exported="false" />
+    <activity
+      android:name=".ScreenshotActivity"
+      android:configChanges="orientation|screenSize|smallestScreenSize|keyboardHidden"
+      android:exported="false" />
+    <activity
+      android:name=".LocationActivity"
+      android:exported="false" />
+    <activity
+      android:name=".SystemLogActivity"
+      android:configChanges="orientation|screenSize|smallestScreenSize|keyboardHidden"
+      android:exported="false" />
+    <activity
+      android:name=".ShellActivity"
+      android:configChanges="orientation|screenSize|smallestScreenSize|keyboardHidden"
+      android:windowSoftInputMode="adjustResize"
+      android:exported="false" />
+    <activity
+      android:name=".RemoteControlActivity"
+      android:exported="false" />
+    <activity
+      android:name=".DiagnosticLogActivity"
+      android:exported="false" />
+    <activity
+      android:name=".OnlineDownloadActivity"
+      android:configChanges="orientation|screenSize|smallestScreenSize|keyboardHidden"
+      android:exported="false" />
+    <activity
+      android:name=".FastbootActivity"
+      android:exported="false" />
+    <activity
+      android:name=".CameraActivity"
+      android:exported="false" />
+    <activity
+      android:name=".MicActivity"
+      android:configChanges="orientation|screenSize|smallestScreenSize|keyboardHidden"
+      android:exported="false" />
+    <activity
+      android:name=".SetActivity"
+      android:exported="false" />
+    <activity
+      android:name=".IpActivity"
+      android:exported="false" />
+    <activity
+      android:name=".client.view.FullActivity"
+      android:exported="false" />
+    <activity
+      android:name=".AdbKeyActivity"
+      android:exported="false" />
+    <activity
+      android:name=".UsbActivity"
+      android:directBootAware="true"
+      android:exported="false">
+      <intent-filter>
+        <action android:name="android.hardware.usb.action.USB_DEVICE_ATTACHED" />
+      </intent-filter>
+
+      <meta-data
+        android:name="android.hardware.usb.action.USB_DEVICE_ATTACHED"
+        android:resource="@xml/device_filter" />
+    </activity>
+  </application>
+
+</manifest>

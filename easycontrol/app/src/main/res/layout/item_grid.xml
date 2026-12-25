@@ -1,0 +1,46 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+  android:layout_width="match_parent"
+  android:layout_height="match_parent"
+  android:background="@drawable/signal_panel"
+  android:padding="6dp"
+  android:orientation="vertical">
+  <FrameLayout
+    android:layout_width="match_parent"
+    android:layout_height="0dp"
+    android:layout_weight="1">
+    <TextureView
+      android:id="@+id/video"
+      android:layout_width="match_parent"
+      android:layout_height="match_parent"/>
+    <TextView style="@style/Caption"
+      android:id="@+id/state"
+      android:layout_width="match_parent"
+      android:layout_height="match_parent"
+      android:background="@drawable/signal_panel"
+      android:textColor="@color/ice"
+      android:gravity="center"
+      android:text="@string/multi_grid_wait"/>
+  </FrameLayout>
+  <TextView style="@style/ToolLabel"
+    android:id="@+id/name"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:paddingStart="3dp"
+    android:paddingEnd="3dp"
+    android:layout_marginTop="5dp"
+    android:ellipsize="middle"
+    android:gravity="center_vertical"
+    android:singleLine="true"
+    android:drawableStart="@drawable/dot_busy"
+    android:drawablePadding="6dp"
+    android:textColor="@color/ice"/>
+  <TextView style="@style/Caption"
+    android:id="@+id/address"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:paddingStart="3dp"
+    android:paddingEnd="3dp"
+    android:ellipsize="middle"
+    android:singleLine="true"
+    android:textColor="@color/panelMuted"/>
+</LinearLayout>

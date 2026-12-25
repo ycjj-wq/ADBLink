@@ -1,0 +1,193 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+  android:layout_width="match_parent"
+  android:layout_height="match_parent"
+  android:orientation="vertical">
+  <LinearLayout
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
+    android:baselineAligned="false"
+    android:paddingStart="6dp"
+    android:paddingEnd="18dp"
+    android:minHeight="64dp">
+    <ImageView style="@style/RouteIcon"
+      android:id="@+id/back_button"
+      android:src="@drawable/ic_back"
+      android:contentDescription="@string/back"/>
+    <TextView style="@style/PageTitle"
+      android:layout_width="0dp"
+      android:layout_height="wrap_content"
+      android:text="@string/remote_title"
+      android:layout_weight="1"/>
+  </LinearLayout>
+  <ScrollView
+    android:scrollbars="none"
+    android:layout_width="match_parent"
+    android:layout_height="0dp"
+    android:layout_weight="1">
+    <LinearLayout
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:orientation="vertical"
+      android:padding="14dp">
+      <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:baselineAligned="false"
+        android:layout_marginStart="4dp"
+        android:layout_marginEnd="4dp">
+        <TextView style="@style/Caption"
+          android:id="@+id/remote_status"
+          android:layout_width="0dp"
+          android:layout_height="wrap_content"
+          android:accessibilityLiveRegion="polite"
+          android:layout_weight="1"/>
+        <ImageView style="@style/RouteIcon"
+          android:id="@+id/button_power"
+          android:src="@drawable/power"
+          android:contentDescription="@string/remote_power"
+          android:tint="@color/alert"
+          android:background="@drawable/danger_action"/>
+      </LinearLayout>
+      <LinearLayout
+        android:layout_width="224dp"
+        android:layout_height="224dp"
+        android:orientation="vertical"
+        android:layout_gravity="center_horizontal"
+        android:gravity="center"
+        android:background="@drawable/meter"
+        android:layout_marginTop="12dp"
+        android:layout_marginBottom="12dp">
+        <LinearLayout
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:gravity="center"
+          android:orientation="horizontal">
+          <ImageView
+            android:stateListAnimator="@animator/key_press" android:id="@+id/button_dpad_up"
+            android:layout_width="74dp"
+            android:layout_height="68dp"
+            android:src="@drawable/ic_up"
+            android:contentDescription="@string/remote_up"
+            android:padding="19dp"
+            android:background="?android:attr/selectableItemBackgroundBorderless"
+            android:tint="@color/ice"/>
+        </LinearLayout>
+        <LinearLayout
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:gravity="center"
+          android:orientation="horizontal">
+          <ImageView
+            android:stateListAnimator="@animator/key_press" android:id="@+id/button_dpad_left"
+            android:layout_width="74dp"
+            android:layout_height="68dp"
+            android:src="@drawable/ic_left"
+            android:contentDescription="@string/remote_left"
+            android:padding="19dp"
+            android:background="?android:attr/selectableItemBackgroundBorderless"
+            android:tint="@color/ice"/>
+          <TextView style="@style/ItemTitle"
+            android:stateListAnimator="@animator/key_press" android:id="@+id/button_dpad_center"
+            android:layout_width="70dp"
+            android:layout_height="70dp"
+            android:text="@string/remote_center"
+            android:background="@drawable/meter"
+            android:backgroundTint="@color/acid"
+            android:textColor="@color/ink"
+            android:gravity="center"
+            android:maxLines="1"/>
+          <ImageView
+            android:stateListAnimator="@animator/key_press" android:id="@+id/button_dpad_right"
+            android:layout_width="74dp"
+            android:layout_height="68dp"
+            android:src="@drawable/ic_right"
+            android:contentDescription="@string/remote_right"
+            android:padding="19dp"
+            android:background="?android:attr/selectableItemBackgroundBorderless"
+            android:tint="@color/ice"/>
+        </LinearLayout>
+        <LinearLayout
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:gravity="center"
+          android:orientation="horizontal">
+          <ImageView
+            android:stateListAnimator="@animator/key_press" android:id="@+id/button_dpad_down"
+            android:layout_width="74dp"
+            android:layout_height="68dp"
+            android:src="@drawable/ic_down"
+            android:contentDescription="@string/remote_down"
+            android:padding="19dp"
+            android:background="?android:attr/selectableItemBackgroundBorderless"
+            android:tint="@color/ice"/>
+        </LinearLayout>
+      </LinearLayout>
+      <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:baselineAligned="false">
+        <TextView style="@style/InstrumentKey"
+          android:id="@+id/button_back"
+          android:text="@string/remote_back"
+          android:drawableTop="@drawable/caret_left"
+          android:drawablePadding="5dp"/>
+        <TextView style="@style/InstrumentKey"
+          android:id="@+id/button_home"
+          android:text="@string/remote_home"
+          android:drawableTop="@drawable/o"
+          android:drawablePadding="5dp"/>
+        <TextView style="@style/InstrumentKey"
+          android:id="@+id/button_recent"
+          android:text="@string/remote_recent"
+          android:drawableTop="@drawable/square"
+          android:drawablePadding="5dp"/>
+        <TextView style="@style/InstrumentKey"
+          android:id="@+id/button_menu"
+          android:text="@string/remote_menu"
+          android:drawableTop="@drawable/ic_more"
+          android:drawablePadding="5dp"/>
+      </LinearLayout>
+      <Space
+        android:layout_width="8dp"
+        android:layout_height="8dp"/>
+      <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:baselineAligned="false">
+        <TextView style="@style/InstrumentKey"
+          android:id="@+id/button_volume_down"
+          android:text="@string/remote_volume_down"/>
+        <TextView style="@style/InstrumentKey"
+          android:id="@+id/button_mute"
+          android:text="@string/remote_mute"/>
+        <TextView style="@style/InstrumentKey"
+          android:id="@+id/button_volume_up"
+          android:text="@string/remote_volume_up"/>
+      </LinearLayout>
+      <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:baselineAligned="false">
+        <TextView style="@style/InstrumentKey"
+          android:id="@+id/button_sleep"
+          android:text="@string/remote_sleep"/>
+        <TextView style="@style/InstrumentKey"
+          android:id="@+id/button_play_pause"
+          android:text="@string/remote_play_pause"/>
+        <TextView style="@style/InstrumentKey"
+          android:id="@+id/button_wakeup"
+          android:text="@string/remote_wakeup"/>
+      </LinearLayout>
+    </LinearLayout>
+  </ScrollView>
+</LinearLayout>

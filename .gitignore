@@ -1,0 +1,28 @@
+# 本地配置、签名与密钥
+local.properties
+signing/
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.pem
+*.key
+adbkey*
+.env
+.env.*
+
+# IDE 与构建输出
+*.iml
+.gradle/
+.idea/
+.cxx/
+build/
+*.apk
+*.aab
+*.apks
+easycontrol/app/debug/
+easycontrol/app/release/
+easycontrol/app/src/main/res/raw/adblink_server.jar
+easycontrol/screens/
+*.log
+.DS_Store
