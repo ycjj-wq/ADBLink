@@ -1,0 +1,102 @@
+name: Build Android APK
+on:
+  workflow_dispatch:
+    inputs:
+      sign:
+        description: Sign the verified APK with the production key
+        required: true
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      sha256: ${{ steps.verify.outputs.sha256 }}
+    defaults:
+      run:
+        working-directory: easycontrol
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Install Android SDK components
+        run: |
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-34" "platforms;android-36" "build-tools;34.0.0" "build-tools;36.0.0"
+      - name: Compile the mirroring server
+        run: ./gradlew --no-daemon :server:copyRelease
+      - name: Run unit tests, interaction tests and lint
+        run: ./gradlew --no-daemon :app:testDebugUnitTest :app:testReleaseUnitTest :app:lintRelease :app:assembleRelease
+      - name: Verify the embedded server and APK alignment
+        id: verify
+        run: |
+          set -euo pipefail
+          apk=app/build/outputs/apk/release/app-arm64-v8a-release-unsigned.apk
+          tools="$ANDROID_HOME/build-tools/34.0.0"
+          "$tools/zipalign" -c 4 "$apk"
+          server=$("$tools/aapt2" dump resources "$apk" | awk '/ raw\/adblink_server$/ {getline; print $NF}')
+          test -n "$server"
+          unzip -p "$apk" "$server" | cmp - server/build/outputs/apk/release/server-release-unsigned.apk
+          unzip -p "$apk" assets/notices/THIRD_PARTY.md | cmp - ../THIRD_PARTY.md
+          sha256sum "$apk"
+          echo "sha256=$(sha256sum "$apk" | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: unsigned-arm64
+          path: easycontrol/app/build/outputs/apk/release/app-arm64-v8a-release-unsigned.apk
+          if-no-files-found: error
+          retention-days: 7
+
+  sign:
+    needs: build
+    if: inputs.sign && github.ref == 'refs/heads/master' && github.repository == 'ycjj-wq/ADBLink'
+    runs-on: ubuntu-latest
+    environment: production
+    timeout-minutes: 10
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: unsigned-arm64
+      - name: Verify the build before signing
+        env:
+          EXPECTED: ${{ needs.build.outputs.sha256 }}
+        run: |
+          echo "$EXPECTED  app-arm64-v8a-release-unsigned.apk" | sha256sum --check
+          if ! test -x "$ANDROID_HOME/build-tools/34.0.0/apksigner"; then
+            "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "build-tools;34.0.0"
+          fi
+      - name: Sign on an isolated runner without checking out source code
+        env:
+          STORE_B64: ${{ secrets.RELEASE_KEYSTORE_BASE64 }}
+          STORE_PASS: ${{ secrets.RELEASE_KEYSTORE_PASSWORD }}
+          KEY_PASS: ${{ secrets.RELEASE_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          umask 077
+          test -n "$STORE_B64" && test -n "$STORE_PASS" && test -n "$KEY_PASS" || { echo "Missing production signing secrets"; exit 1; }
+          store=$(mktemp "$RUNNER_TEMP/keystore.XXXXXXXX")
+          trap 'unlink "$store"' EXIT
+          printf '%s' "$STORE_B64" | base64 --decode > "$store"
+          unset STORE_B64
+          "$ANDROID_HOME/build-tools/34.0.0/apksigner" sign --ks "$store" --ks-key-alias adblink \
+            --ks-pass env:STORE_PASS --key-pass env:KEY_PASS --v4-signing-enabled false \
+            --out ADBLink-arm64.apk app-arm64-v8a-release-unsigned.apk
+      - name: Verify the production certificate
+        run: |
+          "$ANDROID_HOME/build-tools/34.0.0/apksigner" verify --print-certs ADBLink-arm64.apk > "$RUNNER_TEMP/cert.txt"
+          grep -Fxq 'Signer #1 certificate SHA-256 digest: ea3c52124974d77ac3d8a78246785aa3884f31fb6b66a9a343dc2fcc890a768c' "$RUNNER_TEMP/cert.txt"
+          sha256sum ADBLink-arm64.apk
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: signed-arm64
+          path: ADBLink-arm64.apk
+          if-no-files-found: error
+          retention-days: 7
