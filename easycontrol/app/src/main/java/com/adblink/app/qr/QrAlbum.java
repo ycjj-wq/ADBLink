@@ -53,17 +53,24 @@ public final class QrAlbum {
     if (!AdbTools.sendFile(session, new ByteArrayInputStream(out.toByteArray()), DIRECTORY, item.name,
         progress -> {}, () -> item.current() && !Thread.currentThread().isInterrupted())) throw new IOException();
     pending.put(item.name, item);
-    AppData.uiHandler.postDelayed(() -> new Thread(() -> {
-      try {
-        if (!item.remove()) {
-          AppData.uiHandler.post(() -> android.widget.Toast.makeText(AppData.applicationContext,
-              com.adblink.app.R.string.qr_cleanup_error, android.widget.Toast.LENGTH_LONG).show());
-        }
-      } finally {
-        pending.remove(item.name);
-      }
-    }, "qr-expire").start(), 180000);
+    item.scheduleCleanup(true);
     return item.index();
+  }
+
+  private void scheduleCleanup(boolean retry) {
+    AppData.uiHandler.postDelayed(() -> {
+      if (!pending.containsKey(name)) return;
+      new Thread(() -> {
+        if (remove()) return;
+        // A transient shell error must not discard the only handle for manual cleanup.
+        boolean canRetry = retry && current();
+        if (canRetry) scheduleCleanup(false);
+        else pending.remove(name);
+        AppData.uiHandler.post(() -> android.widget.Toast.makeText(AppData.applicationContext,
+            canRetry ? com.adblink.app.R.string.qr_retry_cleanup : com.adblink.app.R.string.qr_cleanup_error,
+            android.widget.Toast.LENGTH_LONG).show());
+      }, "qr-expire").start();
+    }, 180000);
   }
 
   private boolean current() {

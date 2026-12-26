@@ -42,4 +42,5 @@
   <string name="qr_read_error">Could not read the image. Retry or select a photo.</string>
   <string name="qr_timeout">Timed out. Check the remote device.</string>
   <string name="qr_float">Control in floating window</string>
+  <string name="qr_retry_cleanup">QR cleanup failed. Retrying in 3 minutes. You can also remove images on the Remote QR page.</string>
 </resources>

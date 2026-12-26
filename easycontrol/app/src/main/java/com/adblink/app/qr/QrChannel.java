@@ -92,9 +92,15 @@ public final class QrChannel implements AutoCloseable {
     throw new IOException();
   }
 
+  private static final class Screenshot extends ByteArrayOutputStream {
+    String decode() throws IOException {
+      return QrReader.screenshot(buf, count);
+    }
+  }
+
   public String screen() throws Exception {
     exec("screencap -p");
-    ByteArrayOutputStream png = new ByteArrayOutputStream();
+    Screenshot png = new Screenshot();
     ByteBuffer chunk;
     while ((chunk = stream.readChunk()) != null) {
       check();
@@ -103,7 +109,7 @@ public final class QrChannel implements AutoCloseable {
       chunk.get(bytes);
       png.write(bytes);
     }
-    return QrReader.screenshot(png.toByteArray());
+    return png.decode();
   }
 
   @Override public void close() {

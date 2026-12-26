@@ -42,4 +42,5 @@
   <string name="qr_read_error">无法读取画面，请重试或从相册选择图片。</string>
   <string name="qr_timeout">操作超时，已停止等待。请核对对端状态。</string>
   <string name="qr_float">小窗操控对端</string>
+  <string name="qr_retry_cleanup">二维码清理失败，3 分钟后将重试。也可在远程扫码页立即清理。</string>
 </resources>

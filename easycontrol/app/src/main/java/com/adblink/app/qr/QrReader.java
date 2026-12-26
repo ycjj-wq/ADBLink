@@ -9,7 +9,7 @@ import android.view.TextureView;
 import com.google.zxing.BinaryBitmap;
 import com.google.zxing.DecodeHintType;
 import com.google.zxing.LuminanceSource;
-import com.google.zxing.RGBLuminanceSource;
+import com.google.zxing.PlanarYUVLuminanceSource;
 import com.google.zxing.ReaderException;
 import com.google.zxing.common.HybridBinarizer;
 import com.google.zxing.qrcode.QRCodeReader;
@@ -48,26 +48,37 @@ public final class QrReader {
     }
   }
 
-  public static String screenshot(byte[] png) throws IOException {
+  static String screenshot(byte[] png, int length) throws IOException {
     BitmapFactory.Options options = new BitmapFactory.Options();
     options.inJustDecodeBounds = true;
-    BitmapFactory.decodeByteArray(png, 0, png.length, options);
+    BitmapFactory.decodeByteArray(png, 0, length, options);
     sample(options);
-    return decode(BitmapFactory.decodeByteArray(png, 0, png.length, options));
+    return decode(BitmapFactory.decodeByteArray(png, 0, length, options));
   }
 
   /** Takes ownership of the frame. Never persist the photo, screen or decoded content. */
   public static String decode(Bitmap bitmap) throws IOException {
     if (bitmap == null) throw new IOException();
+    int w = bitmap.getWidth(), h = bitmap.getHeight();
+    byte[] luma;
     try {
-      int w = bitmap.getWidth(), h = bitmap.getHeight();
       if (w > 1920 || h > 1920) throw new IOException();
-      int[] pixels = new int[w * h];
-      bitmap.getPixels(pixels, 0, w, 0, 0, w, h);
-      return decode(new RGBLuminanceSource(w, h, pixels));
+      // Match ZXing RGBLuminanceSource without retaining a second full ARGB image.
+      luma = new byte[w * h];
+      int[] pixels = new int[w * Math.min(h, 32)];
+      for (int y = 0; y < h; y += 32) {
+        int rows = Math.min(32, h - y);
+        bitmap.getPixels(pixels, 0, w, 0, y, w, rows);
+        for (int i = 0; i < w * rows; i++) {
+          int rgb = pixels[i];
+          int sum = ((rgb >> 16) & 255) + ((rgb >> 7) & 510) + (rgb & 255);
+          luma[y * w + i] = (byte) (sum >> 2);
+        }
+      }
     } finally {
       bitmap.recycle();
     }
+    return decode(new PlanarYUVLuminanceSource(luma, w, h, 0, 0, w, h, false));
   }
 
   static String decode(LuminanceSource source) {

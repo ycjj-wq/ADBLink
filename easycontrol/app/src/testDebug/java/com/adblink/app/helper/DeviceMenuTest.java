@@ -1198,6 +1198,14 @@ public class DeviceMenuTest {
   }
 
   @Test public void qrAlbumExpiresOnlyGeneratedPathOnTheOriginalSession() throws Exception {
+    expireQr(false);
+  }
+
+  @Test public void qrAlbumKeepsManualCleanupAfterAnAutomaticRemovalFailure() throws Exception {
+    expireQr(true);
+  }
+
+  private void expireQr(boolean failOnce) throws Exception {
     try (ServerSocket server = new ServerSocket(0, 1, InetAddress.getByName("127.0.0.1"))) {
       server.setSoTimeout(5000);
       Device source = profile(server.getLocalPort());
@@ -1222,9 +1230,21 @@ public class DeviceMenuTest {
         assertTrue(com.adblink.app.qr.QrAlbum.hasFiles(adb));
         shadowOf(Looper.getMainLooper()).idleFor(181, java.util.concurrent.TimeUnit.SECONDS);
         StringBuilder removal = new StringBuilder();
-        reply(peer, readRequest(peer, "shell:", removal), "__RC:0\n");
+        reply(peer, readRequest(peer, "shell:", removal), failOnce ? "__RC:1\n" : "__RC:0\n");
         assertEquals("shell:rm -f /sdcard/Pictures/ADBLink/" + file + "; echo __RC:$?", removal.toString());
-        serve(peer, index, "__RC:0\n");
+        if (failOnce) {
+          waitFor(() -> AppData.applicationContext.getString(R.string.qr_retry_cleanup)
+              .equals(org.robolectric.shadows.ShadowToast.getTextOfLatestToast()));
+          assertTrue(com.adblink.app.qr.QrAlbum.hasFiles(adb));
+          java.util.concurrent.FutureTask<Boolean> retry = new java.util.concurrent.FutureTask<>(
+              () -> com.adblink.app.qr.QrAlbum.clear(adb));
+          new Thread(retry).start();
+          StringBuilder manual = new StringBuilder();
+          reply(peer, readRequest(peer, "shell:", manual), "__RC:0\n");
+          assertEquals(removal.toString(), manual.toString());
+          serve(peer, index, "__RC:0\n");
+          assertTrue(retry.get(3, java.util.concurrent.TimeUnit.SECONDS));
+        } else serve(peer, index, "__RC:0\n");
         waitFor(() -> !com.adblink.app.qr.QrAlbum.hasFiles(adb));
       }
     }
