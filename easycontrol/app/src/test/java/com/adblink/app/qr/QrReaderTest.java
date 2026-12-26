@@ -50,7 +50,7 @@ public class QrReaderTest {
 
   @Test public void statusSurvivesStreamFragmentationAndImmediateExit() throws Exception {
     for (int status : new int[]{QrProtocol.READY, QrProtocol.DENIED, QrProtocol.UNSUPPORTED,
-        QrProtocol.FAILED, QrProtocol.WAITING, QrProtocol.DELIVERED}) {
+        QrProtocol.FAILED, QrProtocol.WAITING, QrProtocol.DELIVERED, QrProtocol.TOO_OLD, QrProtocol.REGISTRATION_FAILED}) {
       BufferStream stream = channel();
       stream.pushSource(ByteBuffer.wrap(new byte[]{10, 87, 10}));
       for (byte b : ByteBuffer.allocate(4).putInt(status).array()) stream.pushSource(ByteBuffer.wrap(new byte[]{b}));

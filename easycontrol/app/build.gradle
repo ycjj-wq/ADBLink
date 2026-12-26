@@ -11,8 +11,8 @@ android {
     applicationId "com.adblink.app"
     minSdk 21
     targetSdk 34
-    versionCode 20700
-    versionName "2.7.0"
+    versionCode 20701
+    versionName "2.7.1"
   }
 
   // 当前仅构建 arm64-v8a 安装包

@@ -46,7 +46,9 @@ public final class RemoteQrActivity extends DeviceManagerActivity {
   private QrPreview preview;
   private boolean sharing, sampling, resumed;
   private int pendingCamera;
-  private final Runnable timeout = () -> stop(R.string.qr_timeout);
+  private AlertDialog problem;
+  private final Runnable timeout = () -> stop(sharing && preview == null
+      ? R.string.qr_connect_timeout : R.string.qr_timeout);
 
   public static void fromMirror(Context context, Device device, ClientController controller) {
     Adb adb = AdbTools.current(device);
@@ -109,7 +111,7 @@ public final class RemoteQrActivity extends DeviceManagerActivity {
     if (operation != null || !active()) return;
     new AlertDialog.Builder(this).setTitle(label).setMessage(message)
         .setNegativeButton(android.R.string.cancel, null)
-        .setPositiveButton(label, (dialog, which) -> action.run()).show();
+        .setPositiveButton(label == R.string.qr_stream ? R.string.qr_connect : label, (dialog, which) -> action.run()).show();
   }
 
   private void copy() {
@@ -156,8 +158,8 @@ public final class RemoteQrActivity extends DeviceManagerActivity {
       return;
     }
     try {
-      Bitmap frame = QrReader.snapshot(controller.getTextureView(), 1920);
-      submit(R.string.qr_read_error, channel -> decoded(QrReader.decode(frame)));
+      Bitmap frame = QrReader.mirror(controller.getTextureView(), controller.getVideoSize());
+      submit(R.string.qr_read_error, channel -> decoded(QrReader.decodeScreen(frame)));
     } catch (RuntimeException failed) {
       stop(R.string.qr_read_error);
     }
@@ -175,9 +177,17 @@ public final class RemoteQrActivity extends DeviceManagerActivity {
   }
 
   private void camera(int mode) {
-    if (!resumed || operation != null || !active()) return;
+    if (operation != null || !active()) return;
+    if (!resumed) {
+      pendingCamera = mode;
+      return;
+    }
     if (Build.VERSION.SDK_INT >= 23 && checkSelfPermission(Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED) {
-      requestPermissions(new String[]{Manifest.permission.CAMERA}, mode);
+      try {
+        requestPermissions(new String[]{Manifest.permission.CAMERA}, mode);
+      } catch (RuntimeException unavailable) {
+        permissionDenied();
+      }
       return;
     }
     boolean live = mode == SHARE;
@@ -187,17 +197,19 @@ public final class RemoteQrActivity extends DeviceManagerActivity {
       preview();
       return;
     }
-    submit(R.string.qr_stream_error, channel -> {
+    submit(R.string.qr_connect_error, channel -> {
       int status = channel.camera();
       return () -> {
         switch (status) {
           case QrProtocol.READY:
-            ui.status.setText(R.string.qr_waiting);
+            ui.status.setText(R.string.qr_opening);
             preview();
             break;
+          case QrProtocol.TOO_OLD: stop(R.string.qr_too_old); break;
+          case QrProtocol.REGISTRATION_FAILED: stop(R.string.qr_registration_error); break;
           case QrProtocol.UNSUPPORTED: stop(R.string.qr_unsupported); break;
           case QrProtocol.DENIED: stop(R.string.qr_denied); break;
-          default: stop(R.string.qr_stream_error);
+          default: stop(R.string.qr_connect_error);
         }
       };
     });
@@ -206,12 +218,44 @@ public final class RemoteQrActivity extends DeviceManagerActivity {
   @Override public void onRequestPermissionsResult(int code, String[] permissions, int[] results) {
     super.onRequestPermissionsResult(code, permissions, results);
     if (ui == null || (code != SCAN && code != SHARE)) return;
-    if (results.length == 0 || results[0] != PackageManager.PERMISSION_GRANTED) ui.status.setText(R.string.qr_permission);
-    else if (resumed) camera(code);
-    else pendingCamera = code;
+    if (results.length == 0 || results[0] != PackageManager.PERMISSION_GRANTED) {
+      permissionDenied();
+    } else {
+      camera(code);
+    }
+  }
+
+  private void permissionDenied() {
+    pendingCamera = 0;
+    ui.page.scrollTo(0, 0);
+    ui.status.setText(R.string.qr_permission);
+    if (!active()) return;
+    problem = new AlertDialog.Builder(this).setTitle(R.string.qr_permission_title).setMessage(R.string.qr_permission)
+        .setNegativeButton(android.R.string.cancel, null)
+        .setPositiveButton(R.string.qr_settings, (dialog, which) -> {
+          try {
+            startActivity(new Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                android.net.Uri.fromParts("package", getPackageName(), null)));
+          } catch (RuntimeException unavailable) {
+            Toast.makeText(this, R.string.qr_permission, Toast.LENGTH_LONG).show();
+          }
+        }).show();
+  }
+
+  private void showProblem(int message) {
+    if (!resumed || !active()) return;
+    AlertDialog.Builder dialog = new AlertDialog.Builder(this)
+        .setTitle(R.string.qr_not_sharing).setMessage(message)
+        .setNegativeButton(android.R.string.cancel, null)
+        .setNeutralButton(R.string.qr_photo, (d, which) -> pick());
+    if (message != R.string.qr_camera_error) {
+      dialog.setPositiveButton(R.string.qr_scan, (d, which) -> camera(SCAN));
+    }
+    problem = dialog.show();
   }
 
   private void preview() {
+    ui.stop.setText(R.string.qr_stop);
     if (sharing && FullActivity.canFloat() && Client.isMirroring(device.uuid)) {
       ui.floatMirror.setVisibility(View.VISIBLE);
     }
@@ -233,6 +277,7 @@ public final class RemoteQrActivity extends DeviceManagerActivity {
       return;
     }
     if (frame == null) return;
+    if (!live) ui.connectionProgress.setVisibility(View.GONE);
     sampling = true;
     armTimeout(12000);
     submit(live ? R.string.qr_stream_error : R.string.qr_camera_error, channel -> {
@@ -241,6 +286,7 @@ public final class RemoteQrActivity extends DeviceManagerActivity {
           int status = channel.frame(frame);
           if (status != QrProtocol.DELIVERED && status != QrProtocol.WAITING) throw new java.io.IOException();
           return () -> {
+            ui.connectionProgress.setVisibility(View.GONE);
             int label = status == QrProtocol.DELIVERED ? R.string.qr_live : R.string.qr_waiting;
             if (!getString(label).contentEquals(ui.status.getText())) ui.status.setText(label);
             sampling = false;
@@ -249,7 +295,7 @@ public final class RemoteQrActivity extends DeviceManagerActivity {
           frame.recycle();
         }
       }
-      String text = QrReader.decode(frame);
+      String text = QrReader.camera(frame);
       return text == null ? () -> sampling = false : decoded(text);
     });
   }
@@ -273,7 +319,8 @@ public final class RemoteQrActivity extends DeviceManagerActivity {
         Runnable result = work.run(token);
         runOnUiThread(() -> { if (operation == token && active()) result.run(); });
       } catch (Exception failed) {
-        runOnUiThread(() -> { if (operation == token && active()) stop(error); });
+        int reason = failed instanceof QrReader.BlackScreenException ? R.string.qr_black_screen : error;
+        runOnUiThread(() -> { if (operation == token && active()) stop(reason); });
       }
     });
   }
@@ -283,6 +330,8 @@ public final class RemoteQrActivity extends DeviceManagerActivity {
     if (camera) ui.result.setText("");
     ui.page.scrollTo(0, 0);
     ui.status.setText(status);
+    ui.connectionProgress.setVisibility(View.VISIBLE);
+    ui.stop.setText(status == R.string.qr_checking ? android.R.string.cancel : R.string.qr_stop);
     ui.stop.setVisibility(camera ? View.VISIBLE : View.GONE);
     ui.sources.setVisibility(View.GONE);
     ui.resultCard.setVisibility(View.GONE);
@@ -297,6 +346,8 @@ public final class RemoteQrActivity extends DeviceManagerActivity {
   }
 
   private void stop(int status) {
+    boolean explain = sharing && status != R.string.qr_stopped;
+    ui.connectionProgress.setVisibility(View.GONE);
     AppData.uiHandler.removeCallbacks(timeout);
     if (operation != null) operation.close();
     operation = null;
@@ -314,6 +365,7 @@ public final class RemoteQrActivity extends DeviceManagerActivity {
     ui.experiment.setVisibility(View.VISIBLE);
     ui.status.setText(status);
     refreshCleanup();
+    if (explain) showProblem(status);
   }
 
   private void refreshCleanup() {
@@ -350,6 +402,7 @@ public final class RemoteQrActivity extends DeviceManagerActivity {
   }
 
   @Override protected void onDestroy() {
+    if (problem != null) problem.dismiss();
     if (operation != null) stop(R.string.qr_stopped);
     worker.shutdownNow();
     super.onDestroy();

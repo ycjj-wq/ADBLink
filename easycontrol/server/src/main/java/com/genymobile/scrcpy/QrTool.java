@@ -43,12 +43,12 @@ public final class QrTool {
                 Workarounds.apply();
                 ClipboardManager clipboard = ServiceManager.getClipboardManager();
                 output.writeInt(QrProtocol.READY);
-                String text = new String(readPacket(QrProtocol.MAX_TEXT), StandardCharsets.UTF_8);
+                String text = new String(readPacket(input.readInt(), QrProtocol.MAX_TEXT), StandardCharsets.UTF_8);
                 boolean ok = clipboard != null && clipboard.setQrText(text);
                 output.writeInt(ok ? QrProtocol.DELIVERED : QrProtocol.FAILED);
             } else if (args.length == 1 && "camera".equals(args[0])) {
                 if (Build.VERSION.SDK_INT < 35) {
-                    output.writeInt(QrProtocol.UNSUPPORTED);
+                    output.writeInt(QrProtocol.TOO_OLD);
                 } else {
                     serveCamera();
                 }
@@ -69,17 +69,29 @@ public final class QrTool {
     private void serveCamera() throws Exception {
         VirtualCameraOutput sink = new VirtualCameraOutput();
         camera = sink;
-        int status = sink.open();
+        int status;
+        try {
+            status = sink.open();
+        } catch (SecurityException denied) {
+            throw denied;
+        } catch (Exception | LinkageError incompatible) {
+            status = QrProtocol.REGISTRATION_FAILED;
+        }
         output.writeInt(status);
         if (status != QrProtocol.READY) return;
         while (true) {
-            byte[] jpeg = readPacket(QrProtocol.MAX_JPEG);
+            int length = input.readInt();
+            if (length == QrProtocol.CHECK_STREAM) {
+                lastPacket = SystemClock.elapsedRealtime();
+                output.writeInt(sink.hasConsumer() ? QrProtocol.READY : QrProtocol.WAITING);
+                continue;
+            }
+            byte[] jpeg = readPacket(length, QrProtocol.MAX_JPEG);
             output.writeInt(sink.post(jpeg) ? QrProtocol.DELIVERED : QrProtocol.WAITING);
         }
     }
 
-    private byte[] readPacket(int limit) throws IOException {
-        int length = input.readInt();
+    private byte[] readPacket(int length, int limit) throws IOException {
         if (length <= 0 || length > limit) throw new IOException();
         byte[] bytes = new byte[length];
         input.readFully(bytes);

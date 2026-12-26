@@ -43,7 +43,7 @@ final class VirtualCameraOutput extends IVirtualCameraCallback.Stub {
         config.lensFacing = LensFacing.BACK;
         config.sensorOrientation = SensorOrientation.ORIENTATION_90;
         registered = service.registerCamera(token, config, 0);
-        return registered ? QrProtocol.READY : QrProtocol.FAILED;
+        return registered ? QrProtocol.READY : QrProtocol.REGISTRATION_FAILED;
     }
 
     @Override public synchronized void onStreamConfigured(int id, Surface surface, int width, int height, int format) {
@@ -62,6 +62,11 @@ final class VirtualCameraOutput extends IVirtualCameraCallback.Stub {
             target.release();
             target = null;
         }
+    }
+
+    synchronized boolean hasConsumer() {
+        if (!service.asBinder().isBinderAlive()) throw new IllegalStateException();
+        return target != null && target.isValid();
     }
 
     boolean post(byte[] jpeg) throws Exception {

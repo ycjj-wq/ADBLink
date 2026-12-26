@@ -22,6 +22,7 @@ public final class QrChannel implements AutoCloseable {
   private volatile BufferStream stream;
   private volatile boolean closed;
   private volatile boolean live;
+  private boolean delivering;
 
   public QrChannel(Device device, Adb session) {
     this.device = device;
@@ -63,10 +64,22 @@ public final class QrChannel implements AutoCloseable {
 
   public int frame(Bitmap frame) throws Exception {
     check();
+    if (!delivering) {
+      ByteBuffer probe = ByteBuffer.allocate(4);
+      probe.putInt(QrProtocol.CHECK_STREAM);
+      probe.flip();
+      stream.write(probe);
+      int status = readStatus(stream);
+      if (status == QrProtocol.WAITING) return status;
+      if (status != QrProtocol.READY) throw new IOException();
+      check();
+    }
     ByteArrayOutputStream out = new ByteArrayOutputStream();
     if (!QrProtocol.validFrame(frame.getWidth(), frame.getHeight())
         || !frame.compress(Bitmap.CompressFormat.JPEG, 80, out) || out.size() > QrProtocol.MAX_JPEG) throw new IOException();
-    return send(out.toByteArray());
+    int status = send(out.toByteArray());
+    delivering = status == QrProtocol.DELIVERED;
+    return status;
   }
 
   private int send(byte[] data) throws Exception {
@@ -86,7 +99,7 @@ public final class QrChannel implements AutoCloseable {
       while (chunk.hasRemaining()) {
         if (++count > 2048) throw new IOException();
         word = word << 8 | (chunk.get() & 255);
-        if (word >= QrProtocol.READY && word <= QrProtocol.DELIVERED) return word;
+        if (word >= QrProtocol.READY && word <= QrProtocol.REGISTRATION_FAILED) return word;
       }
     }
     throw new IOException();

@@ -20,6 +20,7 @@ import com.adblink.app.OnlineDownloadActivity;
 import com.adblink.app.RemoteControlActivity;
 import com.adblink.app.ScreenshotActivity;
 import com.adblink.app.RemoteQrActivity;
+import com.adblink.protocol.QrProtocol;
 import com.adblink.app.client.tools.ClientStream;
 import com.adblink.app.MultiDeviceActivity;
 import com.adblink.app.GridActivity;
@@ -1146,14 +1147,27 @@ public class DeviceMenuTest {
   }
 
   @Test public void qrVirtualCameraDenialStopsBeforePreviewAndLeavesSessionUsable() throws Exception {
-    virtualCamera(false);
+    virtualCamera(QrProtocol.DENIED, R.string.qr_denied);
   }
 
   @Test public void qrLeavingForegroundSendsStopOnTheOriginalStream() throws Exception {
-    virtualCamera(true);
+    virtualCamera(QrProtocol.READY, R.string.qr_stopped);
   }
 
-  private void virtualCamera(boolean ready) throws Exception {
+  @Test public void qrMissingServiceExplainsTheFailureAndOffersLocalScanning() throws Exception {
+    virtualCamera(QrProtocol.UNSUPPORTED, R.string.qr_unsupported);
+  }
+
+  @Test public void qrOldDeviceExplainsTheMinimumAndroidVersion() throws Exception {
+    virtualCamera(QrProtocol.TOO_OLD, R.string.qr_too_old);
+  }
+
+  @Test public void qrRegistrationRefusalDoesNotShowCameraPreview() throws Exception {
+    virtualCamera(QrProtocol.REGISTRATION_FAILED, R.string.qr_registration_error);
+  }
+
+  private void virtualCamera(int status, int expected) throws Exception {
+    boolean ready = status == QrProtocol.READY;
     try (ServerSocket server = new ServerSocket(0, 1, InetAddress.getByName("127.0.0.1"))) {
       server.setSoTimeout(5000);
       Device source = profile(server.getLocalPort());
@@ -1171,28 +1185,84 @@ public class DeviceMenuTest {
         int channel = readRequest(peer, "exec:exec app_process -Djava.class.path=" + ClientStream.getServerName()
             + " / com.genymobile.scrcpy.QrTool camera");
         peer.getOutputStream().write(AdbProtocol.generateOkay(1, channel).array());
-        int status = ready ? com.adblink.protocol.QrProtocol.READY : com.adblink.protocol.QrProtocol.DENIED;
+        assertEquals(View.VISIBLE, page.findViewById(R.id.connection_progress).getVisibility());
+        assertEquals(View.VISIBLE, page.findViewById(R.id.stop).getVisibility());
+        assertEquals(page.getString(R.string.qr_checking), ((TextView)page.findViewById(R.id.status)).getText().toString());
         peer.getOutputStream().write(AdbProtocol.generateWrite(1, channel, ByteBuffer.allocate(4).putInt(status).array()).array());
         if (ready) {
           waitFor(() -> page.findViewById(R.id.viewfinder).getVisibility() == View.VISIBLE);
           qr.pause();
-          DataInputStream input = new DataInputStream(peer.getInputStream());
-          ByteBuffer header = ByteBuffer.allocate(24).order(ByteOrder.LITTLE_ENDIAN);
-          while (true) {
-            input.readFully(header.array());
-            byte[] data = new byte[header.getInt(12)];
-            input.readFully(data);
-            if (header.getInt(0) != AdbProtocol.CMD_WRTE || header.getInt(4) != channel) continue;
-            assertArrayEquals(new byte[4], data);
-            break;
-          }
+          assertArrayEquals(new byte[4], readQrPacket(peer, channel));
         }
         peer.getOutputStream().write(AdbProtocol.generateClose(1, channel).array());
         waitFor(() -> page.findViewById(R.id.sources).getVisibility() == View.VISIBLE);
-        assertEquals(page.getString(ready ? R.string.qr_stopped : R.string.qr_denied), ((TextView)page.findViewById(R.id.status)).getText().toString());
+        assertEquals(page.getString(expected), ((TextView)page.findViewById(R.id.status)).getText().toString());
+        assertEquals(View.GONE, page.findViewById(R.id.connection_progress).getVisibility());
+        if (!ready) {
+          AlertDialog problem = (AlertDialog)ShadowDialog.getLatestDialog();
+          assertTrue(problem.isShowing());
+          assertEquals(page.getString(expected), ((TextView)problem.findViewById(android.R.id.message)).getText().toString());
+          assertEquals(page.getString(R.string.qr_scan), problem.getButton(DialogInterface.BUTTON_POSITIVE).getText().toString());
+          problem.dismiss();
+        }
         assertEquals(View.GONE, page.findViewById(R.id.viewfinder).getVisibility());
         assertEquals(View.GONE, page.findViewById(R.id.stop).getVisibility());
         assertTrue(AdbTools.connected(source));
+      }
+    }
+  }
+
+  private static byte[] readQrPacket(Socket peer, int channel) throws Exception {
+    DataInputStream input = new DataInputStream(peer.getInputStream());
+    ByteBuffer header = ByteBuffer.allocate(24).order(ByteOrder.LITTLE_ENDIAN);
+    while (true) {
+      input.readFully(header.array());
+      byte[] data = new byte[header.getInt(12)];
+      input.readFully(data);
+      if (header.getInt(0) == AdbProtocol.CMD_WRTE && header.getInt(4) == channel) {
+        peer.getOutputStream().write(AdbProtocol.generateOkay(1, channel).array());
+        return data;
+      }
+    }
+  }
+
+  private static void qrStatus(Socket peer, int id, int status) throws Exception {
+    peer.getOutputStream().write(AdbProtocol.generateWrite(1, id, ByteBuffer.allocate(4).putInt(status).array()).array());
+  }
+
+  @Test public void qrWaitsForCameraConsumerBeforeSendingJpeg() throws Exception {
+    try (ServerSocket server = new ServerSocket(0, 1, InetAddress.getByName("127.0.0.1"))) {
+      server.setSoTimeout(5000);
+      Device source = profile(server.getLocalPort());
+      try (ActivityController<MainActivity> controller = Robolectric.buildActivity(MainActivity.class).setup();
+           Socket peer = connectFirst(controller, server, source);
+           com.adblink.app.qr.QrChannel camera = new com.adblink.app.qr.QrChannel(source, AdbTools.current(source))) {
+        java.util.concurrent.FutureTask<Integer> open = new java.util.concurrent.FutureTask<>(camera::camera);
+        new Thread(open).start();
+        acceptUpload(peer);
+        serve(peer, "shell:", "ok\n");
+        int channel = readRequest(peer, "exec:exec app_process -Djava.class.path=" + ClientStream.getServerName()
+            + " / com.genymobile.scrcpy.QrTool camera");
+        peer.getOutputStream().write(AdbProtocol.generateOkay(1, channel).array());
+        qrStatus(peer, channel, QrProtocol.READY);
+        assertEquals(QrProtocol.READY, (int) open.get(3, java.util.concurrent.TimeUnit.SECONDS));
+        android.graphics.Bitmap image = android.graphics.Bitmap.createBitmap(64, 48, android.graphics.Bitmap.Config.ARGB_8888);
+        for (boolean selected : new boolean[]{false, true}) {
+          java.util.concurrent.FutureTask<Integer> frame = new java.util.concurrent.FutureTask<>(() -> camera.frame(image));
+          new Thread(frame).start();
+          assertArrayEquals(ByteBuffer.allocate(4).putInt(QrProtocol.CHECK_STREAM).array(), readQrPacket(peer, channel));
+          if (selected) {
+            qrStatus(peer, channel, QrProtocol.READY);
+            ByteBuffer packet = ByteBuffer.wrap(readQrPacket(peer, channel));
+            assertEquals(packet.remaining() - 4, packet.getInt());
+            assertEquals(0xffd8, packet.getShort() & 65535);
+          }
+          int result = selected ? QrProtocol.DELIVERED : QrProtocol.WAITING;
+          qrStatus(peer, channel, result);
+          assertEquals(result, (int) frame.get(3, java.util.concurrent.TimeUnit.SECONDS));
+        }
+        image.recycle();
+        peer.getOutputStream().write(AdbProtocol.generateClose(1, channel).array());
       }
     }
   }

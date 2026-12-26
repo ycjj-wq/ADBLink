@@ -202,6 +202,8 @@ public class ClientController implements TextureView.SurfaceTextureListener {
     if (fullView == activity) fullView = null;
   }
 
+  public Pair<Integer, Integer> getVideoSize() { return videoSize; }
+
   public TextureView getTextureView() {
     return textureView;
   }

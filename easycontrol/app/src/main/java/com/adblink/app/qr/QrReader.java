@@ -11,6 +11,7 @@ import com.google.zxing.DecodeHintType;
 import com.google.zxing.LuminanceSource;
 import com.google.zxing.PlanarYUVLuminanceSource;
 import com.google.zxing.ReaderException;
+import com.google.zxing.common.GlobalHistogramBinarizer;
 import com.google.zxing.common.HybridBinarizer;
 import com.google.zxing.qrcode.QRCodeReader;
 
@@ -19,19 +20,40 @@ import java.io.InputStream;
 import java.util.Collections;
 
 public final class QrReader {
+  private static final int MAX_SIDE = 4096;
+  private static final int MAX_PIXELS = 1440 * 3200;
+  private static final byte[] PNG = {(byte) 0x89, 80, 78, 71, 13, 10, 26, 10};
+
   private QrReader() {}
 
   public static Bitmap snapshot(TextureView view, int maxSide) {
-    if (!view.isAvailable() || view.getWidth() == 0 || view.getHeight() == 0) return null;
-    float scale = Math.min(1f, (float) maxSide / Math.max(view.getWidth(), view.getHeight()));
-    return view.getBitmap(Math.max(1, Math.round(view.getWidth() * scale)), Math.max(1, Math.round(view.getHeight() * scale)));
+    return snapshot(view, view.getWidth(), view.getHeight(), maxSide);
+  }
+
+  public static Bitmap mirror(TextureView view, android.util.Pair<Integer, Integer> videoSize) {
+    if (videoSize == null) return snapshot(view, MAX_SIDE);
+    return snapshot(view, videoSize.first, videoSize.second, MAX_SIDE);
+  }
+
+  private static Bitmap snapshot(TextureView view, int width, int height, int maxSide) {
+    if (!view.isAvailable() || width <= 0 || height <= 0) return null;
+    // The mirror's view may be only a thumbnail. Sample the decoded texture at its video size.
+    double scale = Math.min(1d, Math.min((double) maxSide / Math.max(width, height),
+        Math.sqrt((double) MAX_PIXELS / width / height)));
+    return view.getBitmap(Math.max(1, (int) (width * scale)), Math.max(1, (int) (height * scale)));
+  }
+
+  private static boolean fits(int w, int h) {
+    return w > 0 && h > 0 && w <= MAX_SIDE && h <= MAX_SIDE && (long) w * h <= MAX_PIXELS;
   }
 
   private static void sample(BitmapFactory.Options options) throws IOException {
-    int max = Math.max(options.outWidth, options.outHeight);
-    if (options.outWidth <= 0 || options.outHeight <= 0 || max > 65536) throw new IOException();
-    options.inSampleSize = 1;
-    while (max > 1920 * options.inSampleSize) options.inSampleSize *= 2;
+    int w = options.outWidth, h = options.outHeight;
+    if (w <= 0 || h <= 0 || Math.max(w, h) > 65536) throw new IOException();
+    // Keep individual QR modules intact on 1080p and 1440p phone screens.
+    int n = 1;
+    while (!fits((w + n - 1) / n, (h + n - 1) / n)) n *= 2;
+    options.inSampleSize = n;
     options.inJustDecodeBounds = false;
   }
 
@@ -44,25 +66,41 @@ public final class QrReader {
     }
     sample(options);
     try (InputStream input = resolver.openInputStream(uri)) {
-      return decode(BitmapFactory.decodeStream(input, null, options));
+      return decode(BitmapFactory.decodeStream(input, null, options), false, true);
     }
   }
 
   static String screenshot(byte[] png, int length) throws IOException {
-    BitmapFactory.Options options = new BitmapFactory.Options();
-    options.inJustDecodeBounds = true;
-    BitmapFactory.decodeByteArray(png, 0, length, options);
-    sample(options);
-    return decode(BitmapFactory.decodeByteArray(png, 0, length, options));
+    // ADB exec can merge diagnostics and the PNG in one stream.
+    if (length > png.length) throw new IOException();
+    outer: for (int start = 0; start <= Math.min(4096, length - PNG.length); start++) {
+      for (int i = 0; i < PNG.length; i++) if (png[start + i] != PNG[i]) continue outer;
+      BitmapFactory.Options options = new BitmapFactory.Options();
+      options.inJustDecodeBounds = true;
+      BitmapFactory.decodeByteArray(png, start, length - start, options);
+      sample(options);
+      return decodeScreen(BitmapFactory.decodeByteArray(png, start, length - start, options));
+    }
+    throw new IOException();
+  }
+
+  public static final class BlackScreenException extends IOException {}
+
+  public static String decodeScreen(Bitmap bitmap) throws IOException {
+    return decode(bitmap, true, true);
+  }
+
+  public static String camera(Bitmap bitmap) throws IOException {
+    return decode(bitmap, false, false);
   }
 
   /** Takes ownership of the frame. Never persist the photo, screen or decoded content. */
-  public static String decode(Bitmap bitmap) throws IOException {
+  private static String decode(Bitmap bitmap, boolean screen, boolean still) throws IOException {
     if (bitmap == null) throw new IOException();
     int w = bitmap.getWidth(), h = bitmap.getHeight();
     byte[] luma;
     try {
-      if (w > 1920 || h > 1920) throw new IOException();
+      if (!fits(w, h)) throw new IOException();
       // Match ZXing RGBLuminanceSource without retaining a second full ARGB image.
       luma = new byte[w * h];
       int[] pixels = new int[w * Math.min(h, 32)];
@@ -78,16 +116,37 @@ public final class QrReader {
     } finally {
       bitmap.recycle();
     }
-    return decode(new PlanarYUVLuminanceSource(luma, w, h, 0, 0, w, h, false));
+    String text = decode(new PlanarYUVLuminanceSource(luma, w, h, 0, 0, w, h, false), still);
+    if (screen && text == null) {
+      // Ignore status and navigation bars. A dark QR itself still has bright modules.
+      for (int i = w * (h / 10); i < w * (h - h / 10); i++) {
+        if ((luma[i] & 255) > 16) return null;
+      }
+      throw new BlackScreenException();
+    }
+    return text;
   }
 
   static String decode(LuminanceSource source) {
-    for (int pass = 0; pass < 2; pass++) {
+    return decode(source, true);
+  }
+
+  private static String decode(LuminanceSource source, boolean still) {
+    for (int pass = 0; pass < (still ? 4 : 2); pass++) {
+      if (Thread.currentThread().isInterrupted()) return null;
+      LuminanceSource input = (pass & 1) == 0 ? source : source.invert();
+      BinaryBitmap image = new BinaryBitmap(pass < 2 ? new HybridBinarizer(input) : new GlobalHistogramBinarizer(input));
       try {
-        BinaryBitmap image = new BinaryBitmap(new HybridBinarizer(pass == 0 ? source : source.invert()));
         return new QRCodeReader().decode(image, Collections.singletonMap(DecodeHintType.TRY_HARDER, true)).getText();
       } catch (ReaderException ignored) {
-        // Also try light codes on a dark background.
+        // Screens can have a uniform background or an inverted code.
+      }
+      if (pass >= 2) {
+        try {
+          return new QRCodeReader().decode(image, Collections.singletonMap(DecodeHintType.PURE_BARCODE, true)).getText();
+        } catch (ReaderException ignored) {
+          // A bare QR may be too small to locate via the three finder patterns.
+        }
       }
     }
     return null;

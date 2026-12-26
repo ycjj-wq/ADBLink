@@ -28,13 +28,13 @@
   <string name="qr_stop">Stop</string>
   <string name="qr_stopped">Stopped. Camera closed.</string>
   <string name="qr_checking">Checking virtual camera support…</string>
-  <string name="qr_waiting">Sharing. Select the new rear camera in the remote app.</string>
+  <string name="qr_waiting">Local preview only. Select the new rear camera in the remote app to start sharing.</string>
   <string name="qr_live">Sharing · Frames delivered to the remote camera</string>
-  <string name="qr_unsupported">Virtual camera unavailable. Try the gallery instead.</string>
-  <string name="qr_denied">The remote system denied camera creation. Try the gallery instead.</string>
+  <string name="qr_unsupported">The remote device has no virtual camera service. Scan here and send the code to its gallery.</string>
+  <string name="qr_denied">The remote system denied camera creation. Try scanning here or selecting a photo.</string>
   <string name="qr_stream_error">Sharing failed or was interrupted. Check the connection and remote support.</string>
   <string name="qr_camera_error">Cannot open the rear camera. Check permission and whether it is in use.</string>
-  <string name="qr_permission">Camera permission denied. Photo and screen scanning are still available.</string>
+  <string name="qr_permission">Allow camera access in app settings, then return and try again. Photo and screen scanning are still available.</string>
   <string name="qr_scanning">Point at a QR code. Frames stay on this device.</string>
   <string name="qr_busy">Working…</string>
   <string name="qr_found">QR found. Review before sending.</string>
@@ -43,4 +43,14 @@
   <string name="qr_timeout">Timed out. Check the remote device.</string>
   <string name="qr_float">Control in floating window</string>
   <string name="qr_retry_cleanup">QR cleanup failed. Retrying in 3 minutes. You can also remove images on the Remote QR page.</string>
+  <string name="qr_connect">Connect</string>
+  <string name="qr_opening">Remote camera created. Opening the local camera…</string>
+  <string name="qr_too_old">The remote device runs Android below 15. Scan here and send the code to its gallery.</string>
+  <string name="qr_registration_error">The remote system could not register the camera. Close remote camera apps and retry, or use the gallery.</string>
+  <string name="qr_connect_timeout">Camera connection timed out. Check the ADB connection and retry.</string>
+  <string name="qr_connect_error">Could not start the remote camera helper. Check ADB and available storage, then retry.</string>
+  <string name="qr_not_sharing">Camera not sharing</string>
+  <string name="qr_permission_title">Local camera permission required</string>
+  <string name="qr_settings">Settings</string>
+  <string name="qr_black_screen">The captured screen is black. Check whether the device is locked or the app restricts captures.</string>
 </resources>

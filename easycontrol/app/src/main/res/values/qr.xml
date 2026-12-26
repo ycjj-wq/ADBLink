@@ -28,13 +28,13 @@
   <string name="qr_stop">停止</string>
   <string name="qr_stopped">已停止，摄像头已关闭。</string>
   <string name="qr_checking">正在检查对端虚拟摄像头服务…</string>
-  <string name="qr_waiting">正在转发。请在对端应用中选择新增的后置镜头。</string>
+  <string name="qr_waiting">等待对端应用打开新增的后置镜头。当前只在本机预览。</string>
   <string name="qr_live">正在转发 · 画面已送达对端镜头</string>
-  <string name="qr_unsupported">对端没有可用的虚拟摄像头服务，请改用相册扫码。</string>
-  <string name="qr_denied">对端系统拒绝创建虚拟摄像头，请改用相册扫码。</string>
+  <string name="qr_unsupported">对端系统未提供虚拟摄像头服务。可改用本机扫码，再将二维码推送到对端相册。</string>
+  <string name="qr_denied">对端系统拒绝创建虚拟摄像头。可改用本机扫码或相册选图。</string>
   <string name="qr_stream_error">转发未成功或已中断，请检查连接和对端系统支持。</string>
   <string name="qr_camera_error">无法打开本机后置摄像头，请检查权限或相机占用。</string>
-  <string name="qr_permission">未授权使用相机。仍可从相册或屏幕识码。</string>
+  <string name="qr_permission">请在本机应用设置中允许相机权限，返回后重新点击。相册选图和屏幕识码仍可使用。</string>
   <string name="qr_scanning">请将二维码放入画面。本机识别，不转发画面。</string>
   <string name="qr_busy">正在处理…</string>
   <string name="qr_found">已识别，请核对后再发送。</string>
@@ -43,4 +43,14 @@
   <string name="qr_timeout">操作超时，已停止等待。请核对对端状态。</string>
   <string name="qr_float">小窗操控对端</string>
   <string name="qr_retry_cleanup">二维码清理失败，3 分钟后将重试。也可在远程扫码页立即清理。</string>
+  <string name="qr_connect">开始连接</string>
+  <string name="qr_opening">已创建对端镜头，正在打开本机相机…</string>
+  <string name="qr_too_old">对端 Android 版本低于 15，无法创建虚拟摄像头。可先用本机扫码，再推送到对端相册。</string>
+  <string name="qr_registration_error">对端有虚拟摄像头服务，但未能注册镜头。请关闭对端相机应用后重试，或使用相册扫码。</string>
+  <string name="qr_connect_timeout">连接对端镜头超时。请检查 ADB 连接，确认对端可用后重试。</string>
+  <string name="qr_connect_error">未能启动对端镜头服务，请检查 ADB 连接和对端可用空间后重试。</string>
+  <string name="qr_not_sharing">镜头未在转发</string>
+  <string name="qr_permission_title">需要本机相机权限</string>
+  <string name="qr_settings">去设置</string>
+  <string name="qr_black_screen">收到的画面是黑屏。请检查对端是否锁屏，或当前页面是否限制截屏。</string>
 </resources>

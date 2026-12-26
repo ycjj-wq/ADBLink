@@ -11,6 +11,10 @@ public final class QrProtocol {
     public static final int FAILED = 0x51520104;
     public static final int WAITING = 0x51520105;
     public static final int DELIVERED = 0x51520106;
+    public static final int TOO_OLD = 0x51520107;
+    public static final int REGISTRATION_FAILED = 0x51520108;
+    // A control packet with no image data, distinct from a zero-length stop.
+    public static final int CHECK_STREAM = -1;
     public static final int MAX_TEXT = 16384;
     public static final int MAX_JPEG = 512 * 1024;
     public static final int MAX_SIDE = 640;
