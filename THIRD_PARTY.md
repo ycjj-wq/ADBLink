@@ -9,13 +9,14 @@ ADBLink 基于易控（Easycontrol）的源码开发，项目采用 [GPLv3](LICE
 | Easycontrol（鸣之弦 / mingzhixian 与贡献者） | 客户端代码基础，含设备管理、连接和窗口控制 | GPL-3.0 | https://github.com/mingzhixian/Easycontrol |
 | TelemetryCleaner（Eynnzerr） | 预装组件包名清单与用户空间状态核验方法参考，基于 c057ec1 | MIT | https://github.com/Eynnzerr/TelemetryCleaner/tree/c057ec15de7626c2913a57e571efd32ca1feffce |
 | Scrcpy | 投屏服务端和控制协议 | Apache-2.0 | https://github.com/Genymobile/scrcpy |
+| Android Open Source Project | Android 16 虚拟摄像头 AIDL 接口定义 | [Apache-2.0](third_party/scrcpy/LICENSE) | [frameworks/av](https://android.googlesource.com/platform/frameworks/av/+/refs/heads/android16-release/services/camera/virtualcamera/aidl/android/companion/virtualcamera/) |
 | adblib（Cameron Gutman 原作，tananaev 维护） | ADB 协议通信代码参考/借鉴 | BSD-3-Clause | https://github.com/tananaev/adblib |
 | dadb（mobile-dev-inc） | ADB 通信代码参考/借鉴 | Apache-2.0 | https://github.com/mobile-dev-inc/dadb |
 | flashbot（wuxudong）中的 adblib/UsbChannel 实现 | USB 通道实现参考 | BSD-3-Clause | https://github.com/wuxudong/flashbot |
 | libadb-android（MuntashirAkon） | 无线调试配对协议（TLS + SPAKE2 + PeerInfo）实现参考 | GPL-3.0-or-later 或 Apache-2.0 | https://github.com/MuntashirAkon/libadb-android |
 | spake2-java（MuntashirAkon） | SPAKE2 原生实现（无线配对密码学，Gradle 依赖） | LGPL-3.0（许可文本见 `third_party/spake2-java/LICENSE`） | https://github.com/MuntashirAkon/spake2-java |
 | conscrypt-android（Google） | 无线调试配对/STLS 所需 TLS 1.3 与密钥导出 | Apache-2.0 | https://github.com/google/conscrypt |
-| ZXing Core（Google） | 无线调试二维码配对二维码生成（Gradle 依赖） | Apache-2.0 | https://github.com/zxing/zxing |
+| ZXing Core（Google） | 无线调试配对和远程扫码（Gradle 依赖） | Apache-2.0 | https://github.com/zxing/zxing |
 | skyadb（sky22333） | 应用管理/APK 安装导出/文件/截图/日志/遥控器/诊断等功能的能力迁移参考 | GPL-3.0 | https://github.com/sky22333/skyadb |
 | fastboot-java（RohitVerma882） | USB OTG Fastboot 协议/实现参考 | Apache-2.0 | https://repo.maven.apache.org/maven2/io/github/rohitverma882/fastboot-java/ |
 

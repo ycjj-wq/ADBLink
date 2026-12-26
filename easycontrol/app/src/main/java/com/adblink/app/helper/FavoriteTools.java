@@ -26,7 +26,7 @@ final class FavoriteTools {
     context = ui.getRoot().getContext();
     preferences = context.getSharedPreferences("favorite_tools", Context.MODE_PRIVATE);
     tools = new TextView[]{ui.cardFileManager, ui.cardAppManager, ui.cardShell, ui.cardPushFile, ui.cardLog,
-      ui.cardDownload, ui.cardRemote, ui.cardScreenshot, ui.cardCamera, ui.cardMic, ui.cardLocation, ui.cardTelemetry};
+      ui.cardDownload, ui.cardRemote, ui.cardScreenshot, ui.cardCamera, ui.cardMic, ui.cardLocation, ui.cardTelemetry, ui.cardQr};
     ui.editPins.setOnClickListener(v -> edit());
     render();
   }

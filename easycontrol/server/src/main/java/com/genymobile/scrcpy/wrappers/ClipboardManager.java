@@ -31,6 +31,25 @@ public final class ClipboardManager {
         return clipData.getItemAt(0).getText();
     }
 
+    public boolean setQrText(String text) {
+        ClipData data = ClipData.newPlainText(com.adblink.protocol.QrProtocol.CLIP_LABEL, text);
+        if (android.os.Build.VERSION.SDK_INT >= 24) {
+            android.os.PersistableBundle extras = new android.os.PersistableBundle();
+            extras.putBoolean("android.content.extra.IS_SENSITIVE", true);
+            data.getDescription().setExtras(extras);
+        }
+        manager.setPrimaryClip(data);
+        return text.equals(getText());
+    }
+
+    public String textForSync() {
+        ClipData data = manager.getPrimaryClip();
+        if (data == null || data.getItemCount() == 0
+                || com.adblink.protocol.QrProtocol.CLIP_LABEL.equals(data.getDescription().getLabel())) return null;
+        CharSequence value = data.getItemAt(0).getText();
+        return value == null ? null : value.toString();
+    }
+
     public boolean setText(CharSequence text) {
         ClipData clipData = ClipData.newPlainText(null, text);
         manager.setPrimaryClip(clipData);

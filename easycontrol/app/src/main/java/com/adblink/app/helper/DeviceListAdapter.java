@@ -354,6 +354,7 @@ public class DeviceListAdapter extends BaseAdapter {
     bindActivity(tools.cardLog, device, SystemLogActivity.class);
     bindActivity(tools.cardRemote, device, RemoteControlActivity.class);
     bindActivity(tools.cardScreenshot, device, ScreenshotActivity.class);
+    bindActivity(tools.cardQr, device, com.adblink.app.RemoteQrActivity.class);
     bindActivity(tools.cardCamera, device, CameraActivity.class);
     bindActivity(tools.cardMic, device, MicActivity.class);
     bindActivity(tools.cardLocation, device, LocationActivity.class);

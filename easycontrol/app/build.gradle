@@ -3,6 +3,7 @@ plugins {
 }
 
 android {
+  sourceSets.main.java.srcDir("../shared")
   namespace 'com.adblink.app'
   compileSdk 34
 
@@ -10,8 +11,8 @@ android {
     applicationId "com.adblink.app"
     minSdk 21
     targetSdk 34
-    versionCode 20604
-    versionName "2.6.4"
+    versionCode 20700
+    versionName "2.7.0"
   }
 
   // 当前仅构建 arm64-v8a 安装包

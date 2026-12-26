@@ -3,6 +3,7 @@ plugins {
 }
 
 android {
+  sourceSets.main.java.srcDir("../shared")
   namespace 'com.genymobile.scrcpy'
   compileSdk 36
 

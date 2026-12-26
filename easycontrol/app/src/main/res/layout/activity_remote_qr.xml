@@ -1,0 +1,182 @@
+<LinearLayout xmlns:tools="http://schemas.android.com/tools" xmlns:android="http://schemas.android.com/apk/res/android"
+  android:layout_width="match_parent"
+  android:layout_height="match_parent"
+  android:orientation="vertical">
+  <LinearLayout
+    tools:ignore="UseCompoundDrawables"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center_vertical"
+    android:minHeight="66dp"
+    android:paddingStart="6dp"
+    android:paddingEnd="14dp">
+    <ImageView style="@style/RouteIcon"
+      android:id="@+id/back_button"
+      android:src="@drawable/ic_back"
+      android:contentDescription="@string/back"/>
+    <TextView style="@style/PageTitle"
+      android:layout_width="wrap_content"
+      android:layout_height="wrap_content"
+      android:text="@string/qr_title"/>
+  </LinearLayout>
+  <ScrollView
+    android:id="@+id/page"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:scrollbars="none">
+    <LinearLayout
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:orientation="vertical"
+      android:paddingStart="16dp"
+      android:paddingEnd="16dp"
+      android:paddingBottom="32dp">
+      <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="16dp"
+        android:background="@drawable/signal_panel"
+        android:gravity="center_horizontal"
+        android:orientation="vertical">
+        <TextView style="@style/ItemTitle"
+          android:id="@+id/target"
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:textColor="@color/ice"
+          android:drawableStart="@drawable/ic_qr"
+          android:drawablePadding="10dp"
+          android:gravity="center_vertical"/>
+        <FrameLayout
+          android:id="@+id/viewfinder"
+          android:layout_width="match_parent"
+          android:layout_height="260dp"
+          android:layout_marginTop="12dp"
+          android:visibility="gone">
+          <TextureView
+            android:id="@+id/preview"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_gravity="center"/>
+        </FrameLayout>
+        <TextView style="@style/ToolLabel"
+          android:id="@+id/status"
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:layout_marginTop="10dp"
+          android:accessibilityLiveRegion="polite"
+          android:textColor="@color/panelMuted"
+          android:text="@string/qr_idle"/>
+        <TextView style="@style/PrimaryAction"
+          android:id="@+id/stop"
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:background="@drawable/signal_action"
+          android:textColor="@color/ink"
+          android:layout_marginTop="12dp"
+          android:text="@string/qr_stop"
+          android:visibility="gone"/>
+      </LinearLayout>
+      <TextView style="@style/SecondaryAction"
+        android:id="@+id/float_mirror"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:text="@string/qr_float"
+        android:visibility="gone"/>
+      <LinearLayout
+        android:id="@+id/sources"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="14dp"
+        android:baselineAligned="false">
+        <TextView style="@style/QrSource"
+          android:id="@+id/scan"
+          android:text="@string/qr_scan"
+          android:drawableTop="@drawable/ic_camera"/>
+        <TextView style="@style/QrSource"
+          android:id="@+id/photo"
+          android:layout_marginStart="8dp"
+          android:text="@string/qr_photo"
+          android:drawableTop="@drawable/ic_file_photo"/>
+        <TextView style="@style/QrSource"
+          android:id="@+id/screen"
+          android:layout_marginStart="8dp"
+          android:text="@string/qr_screen"
+          android:drawableTop="@drawable/ic_capture"/>
+      </LinearLayout>
+      <LinearLayout style="@style/QrCard"
+        android:id="@+id/result_card"
+        android:visibility="gone">
+        <TextView style="@style/ItemTitle"
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:text="@string/qr_result"/>
+        <TextView style="@style/Body"
+          android:id="@+id/result"
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:layout_marginTop="10dp"
+          android:saveEnabled="false"
+          android:autoLink="none"
+          android:textIsSelectable="true"/>
+        <LinearLayout
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:layout_marginTop="14dp"
+          android:baselineAligned="false">
+          <TextView style="@style/SecondaryAction"
+            android:id="@+id/copy"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:text="@string/qr_copy"/>
+          <TextView style="@style/SecondaryAction"
+            android:id="@+id/send"
+            android:layout_marginStart="8dp"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1.5"
+            android:text="@string/qr_send"/>
+        </LinearLayout>
+        <TextView style="@style/PrimaryAction"
+          android:id="@+id/push"
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:layout_marginTop="10dp"
+          android:text="@string/qr_push"/>
+      </LinearLayout>
+      <LinearLayout style="@style/QrCard"
+        android:id="@+id/cleanup_card"
+        android:visibility="gone">
+        <TextView style="@style/Caption"
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:text="@string/qr_album_hint"/>
+        <TextView style="@style/SecondaryAction"
+          android:id="@+id/cleanup"
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:layout_marginTop="10dp"
+          android:text="@string/qr_cleanup"/>
+      </LinearLayout>
+      <LinearLayout style="@style/QrCard"
+        android:id="@+id/experiment">
+        <TextView style="@style/ItemTitle"
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:text="@string/qr_virtual"/>
+        <TextView style="@style/Caption"
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:layout_marginTop="8dp"
+          android:text="@string/qr_virtual_hint"/>
+        <TextView style="@style/SecondaryAction"
+          android:id="@+id/stream"
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:layout_marginTop="14dp"
+          android:text="@string/qr_stream"/>
+      </LinearLayout>
+    </LinearLayout>
+  </ScrollView>
+</LinearLayout>

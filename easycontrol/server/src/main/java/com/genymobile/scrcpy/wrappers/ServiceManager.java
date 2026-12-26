@@ -37,6 +37,10 @@ public final class ServiceManager {
         /* not instantiable */
     }
 
+    public static IBinder getVirtualCameraService() throws ReflectiveOperationException {
+        return (IBinder) GET_SERVICE_METHOD.invoke(null, "virtual_camera");
+    }
+
     static IInterface getService(String service, String type) {
         try {
             IBinder binder = (IBinder) GET_SERVICE_METHOD.invoke(null, service);

@@ -48,7 +48,7 @@ public class DeviceLayoutTest {
       assertTrue(tab.isSelected());
       assertTrue(tools.toolScroll.canScrollVertically(1));
       TextView[] rows = tab == tools.tabControl
-        ? new TextView[]{tools.cardCamera, tools.cardScreenshot, tools.cardRemote, tools.cardMic, tools.cardLocation}
+        ? new TextView[]{tools.cardCamera, tools.cardQr, tools.cardScreenshot, tools.cardRemote, tools.cardMic, tools.cardLocation}
         : tab == tools.tabManage
         ? new TextView[]{tools.cardRecover, tools.cardFileManager, tools.cardAppManager, tools.cardTelemetry, tools.cardPushFile,
           tools.cardShell, tools.cardLog, tools.cardDownload}
@@ -169,6 +169,24 @@ public class DeviceLayoutTest {
     pkg.applicationInfo.name = "example.unlabeled.ViewerApplication";
     org.robolectric.Shadows.shadowOf(context.getPackageManager()).installPackage(pkg);
     assertEquals("Viewer", AppLabelTools.getLabel(context, pkg.packageName));
+  }
+
+  @Test public void qrSourcesAndActionsFitSmallScreensWithLargeFonts() {
+    Context context = RuntimeEnvironment.getApplication();
+    context.setTheme(R.style.QrTheme);
+    RuntimeEnvironment.setFontScale(1.5f);
+    View root = LayoutInflater.from(context).inflate(R.layout.activity_remote_qr, null);
+    root.findViewById(R.id.result_card).setVisibility(View.VISIBLE);
+    root.measure(View.MeasureSpec.makeMeasureSpec(288, View.MeasureSpec.EXACTLY),
+        View.MeasureSpec.makeMeasureSpec(480, View.MeasureSpec.EXACTLY));
+    root.layout(0, 0, 288, 480);
+    assertTrue(root.findViewById(R.id.page).canScrollVertically(1));
+    for (int id : new int[]{R.id.scan, R.id.photo, R.id.screen, R.id.copy, R.id.send, R.id.push, R.id.stream}) {
+      TextView action = root.findViewById(id);
+      assertTrue(action.getHeight() >= 48);
+      assertTrue(action.getText().toString(), action.getHeight() >= action.getLayout().getHeight()
+          + action.getCompoundPaddingTop() + action.getCompoundPaddingBottom());
+    }
   }
 
   @Test public void toolsOnSmallPhone() { check(288, 1f); }

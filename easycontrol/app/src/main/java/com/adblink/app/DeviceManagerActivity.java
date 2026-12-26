@@ -23,9 +23,13 @@ abstract class DeviceManagerActivity extends Activity {
   private int loadId;
   private Runnable timeout;
 
+  protected Device resolveDevice(String uuid) {
+    return uuid == null ? null : AppData.dbHelper.getByUUID(uuid);
+  }
+
   protected boolean bindDevice(Bundle saved) {
     String uuid = getIntent().getStringExtra("uuid");
-    device = uuid == null ? null : AppData.dbHelper.getByUUID(uuid);
+    device = resolveDevice(uuid);
     session = AdbTools.current(device);
     String expected = getIntent().getStringExtra("sessionId");
     if (session == null || (expected != null && !session.sessionId.equals(expected))

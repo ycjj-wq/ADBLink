@@ -121,4 +121,20 @@
     <item name="android:windowEnterAnimation">@anim/route_enter</item>
     <item name="android:windowExitAnimation">@anim/route_leave</item>
   </style>
+  <style name="QrSource" parent="SecondaryAction">
+    <item name="android:layout_width">0dp</item>
+    <item name="android:layout_height">match_parent</item>
+    <item name="android:layout_weight">1</item>
+    <item name="android:padding">12dp</item>
+    <item name="android:drawablePadding">6dp</item>
+    <item name="android:textSize">14sp</item>
+  </style>
+  <style name="QrCard">
+    <item name="android:layout_width">match_parent</item>
+    <item name="android:layout_height">wrap_content</item>
+    <item name="android:layout_marginTop">16dp</item>
+    <item name="android:padding">16dp</item>
+    <item name="android:orientation">vertical</item>
+    <item name="android:background">@drawable/surface</item>
+  </style>
 </resources>

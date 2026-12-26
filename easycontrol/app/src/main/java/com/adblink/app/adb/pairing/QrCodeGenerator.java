@@ -23,9 +23,13 @@ public final class QrCodeGenerator {
   }
 
   public static Bitmap encodeToBitmap(String contents, int size) throws Exception {
+    return encodeToBitmap(contents, size, 1);
+  }
+
+  public static Bitmap encodeToBitmap(String contents, int size, int margin) throws Exception {
     Map<EncodeHintType, Object> hints = new EnumMap<>(EncodeHintType.class);
     hints.put(EncodeHintType.CHARACTER_SET, StandardCharsets.UTF_8.name());
-    hints.put(EncodeHintType.MARGIN, 1);
+    hints.put(EncodeHintType.MARGIN, margin);
 
     BitMatrix matrix = new QRCodeWriter().encode(contents, BarcodeFormat.QR_CODE, size, size, hints);
     int[] pixels = new int[size * size];

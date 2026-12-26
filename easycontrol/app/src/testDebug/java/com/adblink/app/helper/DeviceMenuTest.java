@@ -19,6 +19,7 @@ import com.adblink.app.MicActivity;
 import com.adblink.app.OnlineDownloadActivity;
 import com.adblink.app.RemoteControlActivity;
 import com.adblink.app.ScreenshotActivity;
+import com.adblink.app.RemoteQrActivity;
 import com.adblink.app.client.tools.ClientStream;
 import com.adblink.app.MultiDeviceActivity;
 import com.adblink.app.GridActivity;
@@ -767,6 +768,10 @@ public class DeviceMenuTest {
   }
 
   private static int readRequest(Socket peer, String service) throws Exception {
+    return readRequest(peer, service, null);
+  }
+
+  private static int readRequest(Socket peer, String service, StringBuilder capture) throws Exception {
     peer.setSoTimeout(5000);
     DataInputStream input = new DataInputStream(peer.getInputStream());
     ByteBuffer header = ByteBuffer.allocate(24).order(ByteOrder.LITTLE_ENDIAN);
@@ -776,6 +781,7 @@ public class DeviceMenuTest {
       input.readFully(payload);
       if (header.getInt(0) != AdbProtocol.CMD_OPEN) continue;
       String request = new String(payload, StandardCharsets.UTF_8).trim();
+      if (capture != null) capture.append(request);
       if (service.equals("shell:") || service.startsWith("shell:rm -f ") || service.startsWith("shell:pm install-write ")) assertTrue(request, request.startsWith(service));
       else assertEquals(service, request);
       return header.getInt(4);
@@ -1033,6 +1039,193 @@ public class DeviceMenuTest {
         new Thread(move).start();
         serve(peer, "shell:[ ! -e '/new' ] && [ ! -L '/new' ] && mv -n '/old' '/new' && [ ! -e '/old' ] && [ ! -L '/old' ]; echo __RC:$?", "__RC:1\n");
         assertFalse(move.get(3, java.util.concurrent.TimeUnit.SECONDS));
+      }
+    }
+  }
+
+  @Test public void qrScreenUsesPinnedSessionDecodesLocallyAndDoesNotLaunchLinks() throws Exception {
+    try (ServerSocket server = new ServerSocket(0, 1, InetAddress.getByName("127.0.0.1"))) {
+      server.setSoTimeout(5000);
+      Device source = profile(server.getLocalPort());
+      try (ActivityController<MainActivity> controller = Robolectric.buildActivity(MainActivity.class).setup();
+           Socket peer = connectFirst(controller, server, source)) {
+        Dialog tools = ShadowDialog.getLatestDialog();
+        tools.findViewById(R.id.card_qr).performClick();
+        android.content.Intent opened = shadowOf(controller.get()).getNextStartedActivity();
+        assertEquals(RemoteQrActivity.class.getName(), opened.getComponent().getClassName());
+        assertEquals(AdbTools.current(source).sessionId, opened.getStringExtra("sessionId"));
+        try (ActivityController<RemoteQrActivity> qr = Robolectric.buildActivity(RemoteQrActivity.class, opened).setup()) {
+          RemoteQrActivity page = qr.get();
+          page.findViewById(R.id.screen).performClick();
+          int id = readRequest(peer, "exec:screencap -p");
+          String text = "https://example.org/scan?a=1&b=2";
+          android.graphics.Bitmap image = com.adblink.app.adb.pairing.QrCodeGenerator.encodeToBitmap(text, 320, 4);
+          java.io.ByteArrayOutputStream png = new java.io.ByteArrayOutputStream();
+          assertTrue(image.compress(android.graphics.Bitmap.CompressFormat.PNG, 100, png));
+          image.recycle();
+          peer.getOutputStream().write(AdbProtocol.generateOkay(1, id).array());
+          byte[] bytes = png.toByteArray();
+          for (int start = 0; start < bytes.length; start += 512) {
+            byte[] chunk = java.util.Arrays.copyOfRange(bytes, start, Math.min(bytes.length, start + 512));
+            peer.getOutputStream().write(AdbProtocol.generateWrite(1, id, chunk).array());
+          }
+          peer.getOutputStream().write(AdbProtocol.generateClose(1, id).array());
+          waitFor(() -> page.findViewById(R.id.sources).getVisibility() == View.VISIBLE);
+          TextView result = page.findViewById(R.id.result);
+          assertEquals(text, result.getText().toString());
+          assertNull(shadowOf(page).getNextStartedActivity());
+          page.findViewById(R.id.copy).performClick();
+          assertEquals(text, AppData.clipBoard.getPrimaryClip().getItemAt(0).getText().toString());
+          assertEquals(com.adblink.protocol.QrProtocol.CLIP_LABEL, AppData.clipBoard.getPrimaryClipDescription().getLabel());
+          page.findViewById(R.id.push).performClick();
+          AlertDialog prompt = (AlertDialog) ShadowDialog.getLatestDialog();
+          prompt.getButton(DialogInterface.BUTTON_NEGATIVE).performClick();
+          shadowOf(Looper.getMainLooper()).idle();
+          assertFalse(com.adblink.app.qr.QrAlbum.hasFiles(AdbTools.current(source)));
+          page.findViewById(R.id.screen).performClick();
+          int late = readRequest(peer, "exec:screencap -p");
+          shadowOf(Looper.getMainLooper()).idleFor(26, java.util.concurrent.TimeUnit.SECONDS);
+          reply(peer, late, "late");
+          assertEquals("", result.getText().toString());
+          assertEquals(View.GONE, page.findViewById(R.id.result_card).getVisibility());
+          assertTrue(AdbTools.connected(source));
+        }
+      }
+    }
+  }
+
+  @Test public void qrPermissionDenialAllowsGalleryAndDisconnectClosesTool() throws Exception {
+    try (ServerSocket server = new ServerSocket(0, 1, InetAddress.getByName("127.0.0.1"))) {
+      server.setSoTimeout(5000);
+      Device source = profile(server.getLocalPort());
+      try (ActivityController<MainActivity> controller = Robolectric.buildActivity(MainActivity.class).setup();
+           Socket peer = connectFirst(controller, server, source);
+           ActivityController<RemoteQrActivity> qr = Robolectric.buildActivity(RemoteQrActivity.class,
+             new android.content.Intent(controller.get(), RemoteQrActivity.class).putExtra("uuid", source.uuid)).setup()) {
+        RemoteQrActivity page = qr.get();
+        page.findViewById(R.id.stream).performClick();
+        AlertDialog confirm = (AlertDialog)ShadowDialog.getLatestDialog();
+        assertTrue(confirm.isShowing());
+        confirm.getButton(DialogInterface.BUTTON_NEGATIVE).performClick();
+        shadowOf(Looper.getMainLooper()).idle();
+        assertEquals(View.GONE, page.findViewById(R.id.viewfinder).getVisibility());
+        page.onRequestPermissionsResult(2, new String[]{android.Manifest.permission.CAMERA},
+            new int[]{android.content.pm.PackageManager.PERMISSION_DENIED});
+        assertEquals(page.getString(R.string.qr_permission), ((TextView)page.findViewById(R.id.status)).getText().toString());
+        page.findViewById(R.id.photo).performClick();
+        android.content.Intent picker = shadowOf(page).getNextStartedActivity();
+        assertEquals(android.content.Intent.ACTION_OPEN_DOCUMENT, picker.getAction());
+        assertEquals("image/*", picker.getType());
+        AdbTools.disconnect(source);
+        shadowOf(Looper.getMainLooper()).idleFor(1100, java.util.concurrent.TimeUnit.MILLISECONDS);
+        assertTrue(page.isFinishing());
+      }
+    }
+  }
+
+  private static void acceptUpload(Socket peer) throws Exception {
+    int sync = readRequest(peer, "sync:");
+    peer.getOutputStream().write(AdbProtocol.generateOkay(1, sync).array());
+    DataInputStream input = new DataInputStream(peer.getInputStream());
+    ByteBuffer header = ByteBuffer.allocate(24).order(ByteOrder.LITTLE_ENDIAN);
+    while (true) {
+      input.readFully(header.array());
+      byte[] data = new byte[header.getInt(12)];
+      input.readFully(data);
+      if (header.getInt(0) != AdbProtocol.CMD_WRTE || header.getInt(4) != sync) continue;
+      peer.getOutputStream().write(AdbProtocol.generateOkay(1, sync).array());
+      if (data.length != 8) continue;
+      String command = new String(data, 0, 4, StandardCharsets.US_ASCII);
+      if ("QUIT".equals(command)) break;
+      if ("DONE".equals(command)) {
+        byte[] ack = AdbProtocol.generateSyncHeader("OKAY", 0).array();
+        peer.getOutputStream().write(AdbProtocol.generateWrite(1, sync, ack).array());
+      }
+    }
+    peer.getOutputStream().write(AdbProtocol.generateClose(1, sync).array());
+  }
+
+  @Test public void qrVirtualCameraDenialStopsBeforePreviewAndLeavesSessionUsable() throws Exception {
+    virtualCamera(false);
+  }
+
+  @Test public void qrLeavingForegroundSendsStopOnTheOriginalStream() throws Exception {
+    virtualCamera(true);
+  }
+
+  private void virtualCamera(boolean ready) throws Exception {
+    try (ServerSocket server = new ServerSocket(0, 1, InetAddress.getByName("127.0.0.1"))) {
+      server.setSoTimeout(5000);
+      Device source = profile(server.getLocalPort());
+      shadowOf(RuntimeEnvironment.getApplication()).grantPermissions(android.Manifest.permission.CAMERA);
+      try (ActivityController<MainActivity> controller = Robolectric.buildActivity(MainActivity.class).setup();
+           Socket peer = connectFirst(controller, server, source);
+           ActivityController<RemoteQrActivity> qr = Robolectric.buildActivity(RemoteQrActivity.class,
+             new android.content.Intent(controller.get(), RemoteQrActivity.class).putExtra("uuid", source.uuid)).setup()) {
+        RemoteQrActivity page = qr.get();
+        page.findViewById(R.id.stream).performClick();
+        ((AlertDialog)ShadowDialog.getLatestDialog()).getButton(DialogInterface.BUTTON_POSITIVE).performClick();
+        shadowOf(Looper.getMainLooper()).idle();
+        acceptUpload(peer);
+        serve(peer, "shell:", "ok\n");
+        int channel = readRequest(peer, "exec:exec app_process -Djava.class.path=" + ClientStream.getServerName()
+            + " / com.genymobile.scrcpy.QrTool camera");
+        peer.getOutputStream().write(AdbProtocol.generateOkay(1, channel).array());
+        int status = ready ? com.adblink.protocol.QrProtocol.READY : com.adblink.protocol.QrProtocol.DENIED;
+        peer.getOutputStream().write(AdbProtocol.generateWrite(1, channel, ByteBuffer.allocate(4).putInt(status).array()).array());
+        if (ready) {
+          waitFor(() -> page.findViewById(R.id.viewfinder).getVisibility() == View.VISIBLE);
+          qr.pause();
+          DataInputStream input = new DataInputStream(peer.getInputStream());
+          ByteBuffer header = ByteBuffer.allocate(24).order(ByteOrder.LITTLE_ENDIAN);
+          while (true) {
+            input.readFully(header.array());
+            byte[] data = new byte[header.getInt(12)];
+            input.readFully(data);
+            if (header.getInt(0) != AdbProtocol.CMD_WRTE || header.getInt(4) != channel) continue;
+            assertArrayEquals(new byte[4], data);
+            break;
+          }
+        }
+        peer.getOutputStream().write(AdbProtocol.generateClose(1, channel).array());
+        waitFor(() -> page.findViewById(R.id.sources).getVisibility() == View.VISIBLE);
+        assertEquals(page.getString(ready ? R.string.qr_stopped : R.string.qr_denied), ((TextView)page.findViewById(R.id.status)).getText().toString());
+        assertEquals(View.GONE, page.findViewById(R.id.viewfinder).getVisibility());
+        assertEquals(View.GONE, page.findViewById(R.id.stop).getVisibility());
+        assertTrue(AdbTools.connected(source));
+      }
+    }
+  }
+
+  @Test public void qrAlbumExpiresOnlyGeneratedPathOnTheOriginalSession() throws Exception {
+    try (ServerSocket server = new ServerSocket(0, 1, InetAddress.getByName("127.0.0.1"))) {
+      server.setSoTimeout(5000);
+      Device source = profile(server.getLocalPort());
+      try (ActivityController<MainActivity> controller = Robolectric.buildActivity(MainActivity.class).setup();
+           Socket peer = connectFirst(controller, server, source)) {
+        com.adblink.app.adb.Adb adb = AdbTools.current(source);
+        java.util.concurrent.FutureTask<Boolean> push = new java.util.concurrent.FutureTask<>(
+            () -> com.adblink.app.qr.QrAlbum.push(source, adb, "sample ' $(echo test)"));
+        new Thread(push).start();
+        StringBuilder check = new StringBuilder();
+        reply(peer, readRequest(peer, "shell:", check), "ready\n");
+        assertFalse(check.toString().contains("sample"));
+        java.util.regex.Matcher name = java.util.regex.Pattern.compile("QR-[0-9a-f-]{36}[.]png").matcher(check);
+        assertTrue(name.find());
+        String file = name.group();
+        acceptUpload(peer);
+        serve(peer, "shell:", "__RC:0\n");
+        String index = "shell:am broadcast --user current -a android.intent.action.MEDIA_SCANNER_SCAN_FILE"
+            + " -d file://$(readlink -f /sdcard)/Pictures/ADBLink/" + file + "; echo __RC:$?";
+        serve(peer, index, "__RC:0\n");
+        assertTrue(push.get(3, java.util.concurrent.TimeUnit.SECONDS));
+        assertTrue(com.adblink.app.qr.QrAlbum.hasFiles(adb));
+        shadowOf(Looper.getMainLooper()).idleFor(181, java.util.concurrent.TimeUnit.SECONDS);
+        StringBuilder removal = new StringBuilder();
+        reply(peer, readRequest(peer, "shell:", removal), "__RC:0\n");
+        assertEquals("shell:rm -f /sdcard/Pictures/ADBLink/" + file + "; echo __RC:$?", removal.toString());
+        serve(peer, index, "__RC:0\n");
+        waitFor(() -> !com.adblink.app.qr.QrAlbum.hasFiles(adb));
       }
     }
   }

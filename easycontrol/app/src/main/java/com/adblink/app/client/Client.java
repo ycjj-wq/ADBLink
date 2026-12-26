@@ -132,6 +132,13 @@ public class Client {
     return client.device;
   }
 
+  public static Device mirrorDevice(String uuid, String playerId) {
+    Client client = uuid == null ? null : allClient.get(uuid);
+    if (client == null || client.clientController == null || !client.clientController.playerId.equals(playerId)
+        || !client.clientStream.uses(AdbTools.current(client.device)) || client.clientStream.isDisconnected()) return null;
+    return client.device;
+  }
+
   public static ClientController getClientController(String uuid) {
     Client client = uuid == null ? null : allClient.get(uuid);
     if (client == null) return null;

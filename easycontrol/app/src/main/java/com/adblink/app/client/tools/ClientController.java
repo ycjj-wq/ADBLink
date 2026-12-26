@@ -503,7 +503,8 @@ public class ClientController implements TextureView.SurfaceTextureListener {
   private void checkClipBoard() {
     if (!device.listenClip) return;
     ClipData clipBoard = AppData.clipBoard.getPrimaryClip();
-    if (clipBoard != null && clipBoard.getItemCount() > 0) {
+    if (clipBoard != null && clipBoard.getItemCount() > 0
+        && !com.adblink.protocol.QrProtocol.CLIP_LABEL.equals(clipBoard.getDescription().getLabel())) {
       String newClipBoardText = String.valueOf(clipBoard.getItemAt(0).getText());
       if (!Objects.equals(nowClipboardText, newClipBoardText)) {
         nowClipboardText = newClipBoardText;

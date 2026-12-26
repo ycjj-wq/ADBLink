@@ -76,6 +76,10 @@ final class MirrorControls {
     Context context = panel.getContext();
     QualityMenu quality = new QualityMenu(panel, ui, controller);
     FrameCapture capture = new FrameCapture();
+    ui.controlQr.setOnClickListener(v -> {
+      panel.setVisibility(View.GONE);
+      com.adblink.app.RemoteQrActivity.fromMirror(context, device, controller);
+    });
     ui.controlSnapshot.setOnClickListener(v -> {
       panel.setVisibility(View.GONE);
       capture.save(controller.getTextureView(), device.name);

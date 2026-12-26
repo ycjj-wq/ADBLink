@@ -1,5 +1,9 @@
 <resources>
   <bool name="light_system_bars">true</bool>
+  <!-- Keep the underlying mirror resumed visually, without triggering its floating-window transition. -->
+  <style name="QrTheme" parent="AppTheme">
+    <item name="android:windowIsTranslucent">true</item>
+  </style>
   <style name="AppTheme" parent="AppBaseTheme" />
   <style name="AppBaseTheme" parent="@android:style/Theme.Material.Light.NoActionBar">
     <item name="android:scrollbars">none</item>

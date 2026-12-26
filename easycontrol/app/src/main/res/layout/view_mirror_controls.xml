@@ -72,6 +72,10 @@
           android:visibility="gone"
           android:text="@string/mirror_stats_note"/>
         <TextView style="@style/MirrorControl"
+          android:id="@+id/control_qr"
+          android:text="@string/qr_title"
+          android:drawableStart="@drawable/ic_qr"/>
+        <TextView style="@style/MirrorControl"
           android:id="@+id/control_snapshot"
           android:text="@string/mirror_snapshot"
           android:drawableStart="@drawable/ic_capture"/>

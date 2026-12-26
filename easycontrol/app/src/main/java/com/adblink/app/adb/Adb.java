@@ -202,6 +202,11 @@ public class Adb {
     }
   }
 
+  /** Raw bidirectional stdin/stdout, without terminal translation. */
+  public BufferStream exec(String command) throws IOException, InterruptedException {
+    return open("exec:" + command, true);
+  }
+
   public BufferStream shellCommand(String command) throws IOException, InterruptedException {
     return open("shell:" + command, true);
   }

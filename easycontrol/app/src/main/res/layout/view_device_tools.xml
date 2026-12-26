@@ -197,6 +197,16 @@
             android:layout_marginEnd="12dp"
             android:background="@color/divider"/>
           <TextView style="@style/RouteRow"
+            android:id="@+id/card_qr"
+            android:text="@string/qr_title"
+            android:drawableStart="@drawable/ic_qr"/>
+          <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginStart="50dp"
+            android:layout_marginEnd="12dp"
+            android:background="@color/divider"/>
+          <TextView style="@style/RouteRow"
             android:id="@+id/card_screenshot"
             android:text="@string/tool_screenshot"
             android:drawableStart="@drawable/ic_capture"/>

@@ -152,7 +152,7 @@ public class Controller implements AsyncProcessor, VirtualDisplayListener {
                         // This is a notification for the change we are currently applying, ignore it
                         return;
                     }
-                    String text = Device.getClipboardText();
+                    String text = clipboardManager.textForSync();
                     if (text != null) {
                         DeviceMessage msg = DeviceMessage.createClipboard(text);
                         sender.send(msg);

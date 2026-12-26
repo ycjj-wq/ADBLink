@@ -4,6 +4,9 @@
 
   <permission android:name="${applicationId}.permission.INTERNAL" android:protectionLevel="signature" />
   <uses-permission android:name="${applicationId}.permission.INTERNAL" />
+  <uses-feature android:name="android.hardware.camera" android:required="false" />
+  <uses-feature android:name="android.hardware.camera.autofocus" android:required="false" />
+  <uses-permission android:name="android.permission.CAMERA" />
   <uses-permission android:name="android.permission.INTERNET" /> <!-- 网络 -->
   <!-- The user chooses arbitrary installed packages, including apps with no launcher or
        exported intent filters. A static list of queries cannot enumerate these packages. -->
@@ -36,6 +39,9 @@
     android:theme="@style/AppTheme"
     android:usesCleartextTraffic="true">
 
+    <activity android:name=".RemoteQrActivity"
+      android:theme="@style/QrTheme"
+      android:exported="false"/>
     <activity
       android:name=".MainActivity"
       android:exported="true">
